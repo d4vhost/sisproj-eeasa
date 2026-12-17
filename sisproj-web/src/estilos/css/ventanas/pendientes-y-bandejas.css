@@ -1,0 +1,260 @@
+/* SISPROJ · css/ventanas/pendientes-y-bandejas.css · Pendientes y bandejas, botones –/□/×, escalonado, pie de Crear o vincular, lista del paso 1 */
+
+/* =====================================================================
+   2026-12-01 · PENDIENTES y BANDEJA SISSOL: la misma ventana ancha, centrada a lo ancho y casi pegada arriba.
+   Tablas de Pendientes con 10 filas fijas (doble clic para ir); «Trámites sissol por clasificar» sin Acciones: el doble clic pregunta abrir bandeja sissol o descartar (2026-12-10). Titileo gris breve del elegido.
+   BOTONES DE VENTANA de la SISSOL (gtheme/gimg/icons7.png): minimizar «_», cerrar «×» blancos; al pasar el ratón,
+   negros sobre el azul de la SISSOL. Maximizar «□» y restaurar (dos ventanas) dibujados con el mismo trazo.
+   Tablas SIN líneas de columnas (solo las de las filas).
+   ===================================================================== */
+body.sis #content.cen{display:flex;flex-direction:column}
+body.sis .page.wcen,body.sis .ws-back.wcen{--ww:1320px} /* 2026-12-08: ventanas más chicas (antes 1480 y 1560 px); 2026-12-10: un poco más anchas (antes 1240 y 1320 px) */
+body.sis .page.wcen.wide,body.sis .ws-back.wcen.wide{--ww:1400px}
+body.sis #content.cen>.page.wcen:has(>.ph){width:min(var(--ww),calc(100% - 24px));margin:calc(8px + var(--ws,0px)) auto auto;flex:none}
+body.wmax #content.cen>.page.wcen:has(>.ph){width:auto;margin:0;flex:1 0 auto}
+body.sis .page.pend .pend-tbl{table-layout:fixed}
+body.sis .page.pend .pend-tbl tbody tr{height:50px}
+body.sis .page.pend .pend-tbl tbody tr[data-dbl],body.sis .page.pend .pend-tbl tbody tr[data-dblact]{cursor:pointer;user-select:none}
+body.sis .page.pend .pend-tbl tbody tr[data-dbl]:hover td,body.sis .page.pend .pend-tbl tbody tr[data-dblact]:hover td{background:#E0ECFF}
+body.sis .page.pend .pend-tbl tbody tr.sel td{background:#DFE8F6}
+body.sis .page.pend .pend-tbl td{overflow:hidden}
+@keyframes blinkg{0%{background:#C4C4C4}40%{background:transparent}70%{background:#D2D2D2}100%{background:#E6E6E6}}
+.tbl tbody tr.blink td{animation:blinkg .9s ease-out forwards}
+.li.blink{animation:blinkg .9s ease-out forwards}
+.tbl th,.tbl td{border-right:0}
+.xt{display:block;width:15px;height:15px;flex:none;background:url(../../img/sissol/botones-ventana.png) no-repeat var(--xx,0) var(--xy,-80px)}
+.xt.x-min{--xx:-20px}.xt.x-cls{--xx:-40px}
+.xt.x-max,.xt.x-res{background-image:url(../../img/sissol/boton-maximizar.png)}
+.xt.x-max{--xx:0px}.xt.x-res{--xx:-20px}
+body.sis .win-ctl{gap:1px;align-items:center}
+body.sis .win-ctl button,body.sis .page>.ph .win-ctl button,body.sis .xwin .dh-top .win-ctl button,.xtb{width:19px;height:19px;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+body.sis .win-ctl button:hover,body.sis .page>.ph .win-ctl button:hover,body.sis .page>.ph .win-ctl button.cl:hover,body.sis .xwin .dh-top .win-ctl button:hover,body.sis .xwin .dh-top .win-ctl button.cl:hover,body.sis .ws-x:hover,body.sis .mdl-h .xtb:hover,body.sis .drw-h .xtb:hover{background:#2196F3;border-color:#2196F3}
+body.sis .win-ctl button:hover>.xt,body.sis .ws-x:hover>.xt,.xtb:hover>.xt{--xy:-100px}
+/* en cabeceras claras (paneles con tabla) van en negro */
+body.sis .win-ctl[data-win="pnl"] .xt{--xy:-100px}
+body.sis .win-ctl[data-win="pnl"] button:hover{background:#E0ECFF;border-color:#99BBE8}
+body.sis .ws-x{width:17px;height:17px;border:1px solid transparent;border-radius:2px;background:transparent}
+body.sis .ws-xa{background:#20315F}
+/* cerrar de ventanas emergentes y paneles laterales: barra oscura = blanco; fuera del sistema (ingreso) = negro */
+.xtb{margin-left:4px;align-self:center}
+.xtb .xt{--xy:-100px}
+body.sis .mdl-h .xtb .xt,body.sis .drw-h .xtb .xt{--xy:-80px}
+body.sis .mdl-h .xtb:hover .xt,body.sis .drw-h .xtb:hover .xt{--xy:-100px}
+.xtb:hover{background:#E0ECFF;border-color:#99BBE8}
+
+/* 2026-12-01 · Bandejas: filas con doble clic (abre el expediente o la vista previa); un clic las marca */
+/* 2026-12-04 · Toda fila que se abre con doble clic muestra la mano (dedo) en vez de la flecha: así se sabe que se puede abrir */
+body.sis .tbl tbody tr[data-dbl],body.sis .tbl tbody tr[data-dblact],body.sis .tbl tbody tr[data-pk],body.sis .tbl tbody tr[data-vl]{cursor:pointer}
+body.sis .tbl tbody tr[data-dbl]:hover td,body.sis .tbl tbody tr[data-dblact]:hover td{background:#E0ECFF}
+body.sis .tbl tbody tr.sel td{background:#DFE8F6}
+/* la ventana de atrás de Pendientes/bandejas queda donde estaba: mismo ancho, centrada y arriba */
+body.sis .ws-back.wcen{top:calc(8px + var(--o) + var(--y,0px));left:calc(50% - min(var(--ww) / 2, 50% - 12px) + var(--x,0px));right:auto;width:min(var(--ww),calc(100% - 24px));bottom:auto;max-height:calc(100% - 16px)}
+
+/* 2026-12-01 · ESCALONADO EN DIAGONAL: cada ventana 40 px más abajo y a la derecha que la de atrás (wsGeo) */
+body.sis #content>.page.wpos:has(>.ph),body.sis #content>.xwin.wpos,body.sis #content.cen>.page.wcen.wpos:has(>.ph){margin:var(--gt) 0 34px var(--gl);width:var(--gw);min-height:var(--gh,0px)}
+body.sis .ws-back.gpos{top:calc(var(--gt) + var(--y,0px));left:calc(var(--gl) + var(--x,0px));width:var(--gw);right:auto;bottom:auto;max-height:min(var(--gmax,10000px),calc(100% - var(--gt) - 8px))} /* 2026-12-08: --gmax = alto máximo de las ventanas (pila.js WS_ALTO_MAX) */
+body.wmax #content.cen>.page.wcen.wpos:has(>.ph),body.wmax #content>.page.wpos:has(>.ph),body.wmax #content>.xwin.wpos{margin:0;width:auto;min-height:100%}
+/* el ancho útil no cambia cuando aparece la barra de desplazamiento (las ventanas no se corren) */
+body.sis #content{scrollbar-gutter:stable}
+
+/* 2026-12-01 · Crear o vincular: el pie (Siguiente / Atrás) queda al fondo de la ventana aunque arriba sobre espacio */
+body.sis #content>.page.wnv.wpos:has(>.ph),body.wmax #content>.page.wnv:has(>.ph){display:flex;flex-direction:column}
+body.sis .page.wnv>#wz-root,body.sis .page.wnv>.wbody>#wz-root{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+body.sis .page.wnv>.wbody{display:flex;flex-direction:column}
+body.sis .page.wnv #wz-root>.pnl.wz-fill{flex:1 1 auto;display:flex;flex-direction:column;margin-bottom:0}
+body.sis .page.wnv #wz-root>.pnl.wz-fill>.pnl-f{margin-top:auto}
+body.sis .page.wnv #wz-root>.wz-grid{flex:1 1 auto}
+body.sis .page.wnv #wz-root>.wz-grid>.wz-main{align-self:stretch;display:flex;flex-direction:column;margin-bottom:0}
+body.sis .page.wnv #wz-root>.wz-grid>.wz-main>.pnl-f{margin-top:auto}
+
+/* 2026-12-01 · Paso 1: lista de posibles trámites al escribir; fila sin borde cuadrado; vista previa más alta */
+#wz-sr{position:relative}
+.wz-sug{position:absolute;left:0;right:0;top:-9px;z-index:30;border:1px solid #99BBE8;border-top:0;background:#fff;max-height:340px;overflow:auto;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.wz-sug-o{display:grid;grid-template-columns:120px 130px minmax(0,1fr) minmax(0,260px);gap:12px;align-items:center;width:100%;padding:7px 12px;border:0;border-bottom:1px solid #EEF2F8;background:#fff;text-align:left;font:inherit;font-size:12.5px;color:var(--text);cursor:pointer}
+.wz-sug-o:last-child{border-bottom:0}
+.wz-sug-o:hover,.wz-sug-o:focus{background:#E0ECFF;outline:none}
+.wz-sug-o .mono{color:#15428B}
+.wz-sug-o .d{color:var(--muted);white-space:nowrap}
+.wz-sug-o .a,.wz-sug-o .r{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wz-sug-o .r{color:var(--muted)}
+.wz-sug-m{padding:6px 12px;font-size:12px;color:var(--muted);background:#F9F9F9}
+body.sis .pnl.wz-sisrow.p1{border:0;box-shadow:none;border-radius:0}
+body.sis .pnl.wz-sisrow.p1.pick{background:transparent}
+body.sis .pnl.wz-sisrow.p1.pick:hover,body.sis .pnl.wz-sisrow.p1.pick:focus-visible{background:#E0ECFF;outline:0}
+body.sis .pnl.wz-sisrow.p1:not(.pick){background:transparent} /* 2026-12-02: el trámite elegido (anclado) queda sin color */
+.mdl.alto .pdfv{height:min(560px,max(480px,calc(100vh - 250px)))} /* 2026-12-08: visores más bajos (antes llegaban casi al pie de la pantalla) */
+
+/* =====================================================================
+   2026-12-02 · CREAR EXPEDIENTE NUEVO: TODOS los pasos con el mismo tamaño de ventana (el de los pasos 1, 3, 4 y 5).
+   Si un paso trae más datos, se desplaza solo su contenido (la ventana no se agranda). Pasos 2 y 6 compactos.
+   Lo elegido (trámite sissol, documento externo y clasificación jurídica) se muestra sin recuadro ni color.
+   ===================================================================== */
+body.sis #content>.page.wnv.wzs.wpos:not(.wsized){height:var(--gh)}
+body.wmax #content>.page.wnv.wzs:has(>.ph){height:100%}
+body.sis .page.wnv.wzs #wz-root>.wz-grid{min-height:0;grid-template-rows:minmax(0,1fr)}
+body.sis .page.wnv.wzs #wz-root>.wz-grid>.wz-main{min-height:0}
+body.sis .page.wnv.wzs .wz-main>.pnl-b{flex:1 1 auto;min-height:0;overflow:auto}
+.wz-main>.pnl-b{container:wzb / inline-size}
+/* lo elegido, sin recuadro: trámite / documento externo de origen y clasificación jurídica (pasos 2 a 6) */
+body.sis .wz-main>.pnl-b>.pnl.wz-sisrow,body.sis .wz-rev .pnl-b>.pnl.wz-sisrow{border:0;box-shadow:none;border-radius:0;background:transparent;padding:0;margin-bottom:14px}
+/* paso 2 · datos del asunto: campos más angostos y sin líneas divisorias */
+body.sis .wz-p-datos>.pnl.wz-sisrow{margin-bottom:10px}
+body.sis .wz-p-datos .sec-title{margin-bottom:6px}
+body.sis :is(.wz-main,.wz-mdl) .fgrid.wz-gap{margin-bottom:10px}
+body.sis :is(.wz-main,.wz-mdl) .wz-cesp{margin-bottom:6px}
+body.sis :is(.wz-main,.wz-mdl) .sec-title.wz-sect{margin:2px 0 -4px}
+:is(.wz-main,.wz-mdl) .wz-nota{align-self:center;padding-top:16px}
+body.sis :is(.wz-main,.wz-mdl) .fgrid .ta{min-height:52px}
+/* paso 6 · revisión: dos columnas (pasos 1-2 | pasos 3-5), recuadros y letras más compactos */
+body.sis .wz-main>.pnl-b.wz-p-revision{padding:12px 16px!important}
+.wz-rev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.wz-rev-c{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wz-rev-c>.pnl{margin:0}
+@container wzb (max-width:980px){ .wz-rev{grid-template-columns:minmax(0,1fr)} }
+body.sis .wz-rev .pnl-h{min-height:28px;padding:2px 6px 2px 10px}
+body.sis .wz-rev .pnl-h h3{font-size:12.5px}
+body.sis .wz-rev .pnl-h .btn.xs{height:22px}
+body.sis .wz-rev .pnl-b{padding:8px 12px}
+.wz-rev .sec-title{margin:0 0 4px}
+body.sis .wz-rev .dl{gap:4px 14px}
+.wz-rev .dl dt{font-size:11px;margin-bottom:0}
+.wz-rev .dl dd{font-size:12.5px}
+.wz-rev .divider{margin:6px 0}
+.wz-rev .wz-sisrow{padding:5px 10px}
+.wz-rev .wz-si .k{font-size:10.5px;margin-bottom:0}
+.wz-rev .wz-si .v{font-size:12.5px}
+.wz-rev .wz-rows{gap:5px}
+/* trámite / documento externo de origen en media columna: arriba número, fecha, oficio y adjuntos; abajo asunto y solicitante */
+body.sis .wz-rev .pnl-b>.pnl.wz-sisrow{flex-wrap:wrap;row-gap:4px;column-gap:14px;margin-bottom:10px}
+body.sis .wz-rev .pnl-b>.pnl.wz-sisrow>.wz-sa{order:8}
+body.sis .wz-rev .pnl-b>.pnl.wz-sisrow>.wz-si.grow{order:9;flex:1 1 58%;min-width:0}
+body.sis .wz-rev .pnl-b>.pnl.wz-sisrow>.wz-si.sol{order:10;flex:1 1 30%;min-width:0}
+.wz-rev .dl.wz-dl2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wz-rev .wz-rows.r-partes>.wz-sisrow{grid-template-columns:96px minmax(0,1fr) 100px 130px}
+.wz-rev .wz-rows.r-plazos>.wz-sisrow{grid-template-columns:110px minmax(0,1fr) 140px 120px}
+.wz-rev .wz-rows.r-docs>.wz-sisrow{grid-template-columns:24px minmax(0,1fr) 110px 84px 54px auto}
+.wz-rev .wz-sisrow>.icn{width:24px;height:24px}
+.wz-listo{display:inline-flex;align-items:center;gap:6px;margin-right:10px;font-size:12px;color:#2C6DA0;min-width:0}
+.wz-listo svg.i{width:15px;height:15px;flex:none}
+
+/* =====================================================================
+   2026-12-02 · CREAR / VINCULAR: sin la columna de pasos; el código provisional a la derecha de «Paso N de 6».
+   «Vincular a un expediente existente» con el mismo tamaño que «Crear o vincular»: 10 por página y el paginador abajo.
+   Ventana «Vincular a un expediente existente» (modal): el trámite o documento a vincular sin recuadro.
+   ===================================================================== */
+body.sis .wz-main>.pnl-h .wz-cod{margin-left:auto;font-size:12px;color:#444;white-space:nowrap}
+body.sis .wz-main>.pnl-h .wz-cod .mono{color:#15428B}
+body.sis .page.wnv.wzs #wz-root>.pnl.wz-fill{min-height:0}
+body.sis .page.wnv.wzs #wz-vres{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.sis .page.wnv.wzs #wz-vres>.tbl-wrap{flex:1 1 auto;min-height:0;overflow:auto}
+body.sis .page.wnv.wzs #wz-vres>.pager{margin-top:auto;flex:none}
+/* (2026-12-03: el trámite o documento a vincular vuelve a llevar su línea delgada: ver al final del archivo) */
+
+/* =====================================================================
+   2026-12-02 (2) · CREAR EXPEDIENTE
+   ===================================================================== */
+/* Paso 1: al pasar el ratón por el trámite encontrado (o por la lista de coincidencias), un gris casi imperceptible: solo indica
+   que se puede anclar. Con el teclado se marca con una línea punteada gris. */
+body.sis .pnl.wz-sisrow.p1.pick:hover{background:rgba(0,0,0,.025)}
+body.sis .pnl.wz-sisrow.p1.pick:focus-visible{background:rgba(0,0,0,.025);outline:1px dotted #8C8C8C;outline-offset:-1px}
+.wz-sug-o:hover{background:rgba(0,0,0,.025)}
+.wz-sug-o:focus{background:rgba(0,0,0,.04);outline:none}
+
+/* Pasos 1 a 5 (2026-12-02, 3): el trámite encontrado o elegido en el paso 1 y, arriba de los pasos 2 a 5, la clasificación jurídica y el
+   trámite o documento de origen llevan una línea delgada alrededor, sin color de fondo */
+body.sis .pnl.wz-sisrow.p1,
+body.sis .wz-main .fld>.pnl.wz-sisrow,
+body.sis .wz-main>.pnl-b>.pnl.wz-sisrow{border:1px solid #99BBE8;box-shadow:none;border-radius:0;background:transparent;padding:6px 12px;margin-bottom:12px}
+
+/* Paso 2: más aire entre «Clasificación jurídica», «Trámite sissol de origen», «Datos generales» y «Campos específicos» */
+body.sis .wz-main>.pnl-b.wz-p-datos{padding:10px 20px 8px!important}
+body.sis .wz-main>.pnl-b.wz-p-datos>.pnl.wz-sisrow{margin-bottom:12px}
+body.sis .wz-p-datos .sec-title{margin-bottom:6px}
+body.sis .wz-main .wz-p-datos .fgrid.wz-gap{margin-bottom:12px}
+body.sis .wz-main .wz-p-datos .wz-cesp{margin-bottom:4px}
+
+/* Pasos 3, 4 y 5: el recuadro (partes, plazos o documentos cargados) siempre se ve y ocupa el alto que queda en la ventana;
+   si hay más de lo que cabe, se desplaza dentro del recuadro */
+body.sis .wz-main>.pnl-b:is(.wz-p-partes,.wz-p-plazos,.wz-p-docs){display:flex;flex-direction:column}
+body.sis .wz-main>.pnl-b:is(.wz-p-partes,.wz-p-plazos,.wz-p-docs)>*{flex:none}
+body.sis .wz-main>.pnl-b>.pnl.wz-box{flex:1 1 auto;min-height:150px}
+.pnl.wz-box{overflow:auto;margin:0}
+.wz-mdl .pnl.wz-box{max-height:52vh;min-height:150px}
+.ov.mx .wz-mdl .pnl.wz-box{max-height:calc(100vh - 190px)} /* «Editar» maximizada: el recuadro aprovecha el alto de la pantalla */
+.wz-boxh{margin-bottom:8px}
+.pnl.wz-box>.tbl{margin:0}
+.wz-plz{padding:12px 14px;border-bottom:1px solid var(--line)}
+.wz-plz:last-child{border-bottom:0}
+/* Paso 5: los adjuntos de sissol (o del documento externo), arriba, en su lista (si son muchos, se desplazan dentro) */
+.pnl.wz-orig{max-height:152px;overflow:auto;margin-bottom:14px}
+
+/* Paso 6 · Revisión y guardado (2026-12-02): llena la ventana sin agrandarla.
+   Arriba, a todo el ancho, «Origen y clasificación»: el trámite de origen en una sola línea (si no cabe, en dos), con su línea delgada.
+   Debajo, «Datos del asunto» y, a su derecha, partes · responsable y fechas · documentos (de estos solo cuántos hay).
+   Letras más grandes en «Origen y clasificación» y «Datos del asunto»; subtítulos en negrilla. */
+body.sis .wz-main>.pnl-b.wz-p-revision{display:flex;flex-direction:column}
+.wz-p-revision>*{flex:none}
+.wz-p-revision>.wz-rev.wz-rev2{flex:1 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.wz-rev2 .pnl{margin:0}
+.wz-rev2>.pnl{flex:none}
+.wz-rev2-a{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.wz-rev2-b{display:flex;flex-direction:column;gap:10px;min-width:0}
+.wz-rev2-b>.pnl:nth-child(2){flex:1 0 auto}
+@container wzb (max-width:980px){ .wz-rev2-a{grid-template-columns:minmax(0,1fr)} }
+.wz-rev2 .pnl.wz-org>.pnl-b{container:wzo / inline-size}
+body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow{border:1px solid #99BBE8;padding:6px 10px;margin-bottom:12px;flex-wrap:nowrap;column-gap:14px}
+body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-sa{order:0}
+body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-si.grow{order:0;flex:1 1 0;min-width:120px}
+body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-si.sol{order:0;flex:0 1 220px;min-width:100px}
+.wz-rev2 .dl.wz-dl2{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container wzo (max-width:760px){
+  body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow{flex-wrap:wrap;row-gap:4px}
+  body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-sa{order:8}
+  body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-si.grow{order:9;flex:1 1 58%}
+  body.sis .wz-rev2 .pnl-b>.pnl.wz-sisrow>.wz-si.sol{order:10;flex:1 1 30%}
+  .wz-rev2 .dl.wz-dl2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.wz-rev2 .pnl.wz-dat .dl{grid-template-columns:repeat(auto-fill,minmax(145px,1fr))}
+.wz-big .wz-si .k,.wz-big .dl dt{font-size:12px}
+.wz-big .wz-si .v,.wz-big .dl dd{font-size:14px}
+body.sis .wz-big .dl{gap:8px 16px}
+.wz-big .sec-title{margin:2px 0 6px}
+.wz-p-revision .sec-title{color:#2B2B2B;font-weight:700;font-size:11.5px}
+
+/* =====================================================================
+   2026-12-03 · VINCULAR A UN EXPEDIENTE EXISTENTE (ventana)
+   El trámite o documento a vincular con su línea delgada alrededor, como en Crear expediente.
+   Los expedientes en una tabla como las demás: 10 por página, paginador de la SISSOL y sin colores
+   (la fila elegida queda marcada como en las bandejas). El alto no cambia al pasar de página.
+   ===================================================================== */
+body.sis .mdl.vinc .pnl.wz-sisrow{border:1px solid #99BBE8;box-shadow:none;border-radius:0;background:transparent;padding:6px 12px}
+body.sis .mdl.vinc .pnl.vl-box{margin:0;border-radius:0;box-shadow:none;overflow:hidden}
+.pnl.vl-box.vl-err{outline:1px solid var(--bad);outline-offset:2px}
+.vl-tbl{table-layout:fixed}
+.vl-tbl tbody tr{height:47px;cursor:pointer;user-select:none}
+.vl-tbl td{vertical-align:middle;overflow:hidden}
+body.sis .vl-tbl.compact th:first-child,body.sis .vl-tbl.compact td.vl-rd{padding:0;text-align:center}
+.vl-tbl td.vl-rd input{margin:0;accent-color:#20315F;cursor:pointer;vertical-align:middle}
+.vl-tbl .vl-via svg.i{width:12px;height:12px;margin-right:3px;vertical-align:-2px}
+.vl-tbl .vl-via .mono{font-size:11px}
+/* Crear o vincular → «Vincular a un expediente existente»: un clic marca la fila y el doble clic (o Enter) abre la ventana
+   para vincular, como en las bandejas; con el teclado la fila se marca con una línea punteada gris */
+body.sis #wz-vres tr.wz-vrow{cursor:pointer;user-select:none}
+body.sis #wz-vres tr.wz-vrow:focus-visible{outline:1px dotted #8C8C8C;outline-offset:-1px}
+
+/* 2026-12-04 · «Crear o vincular expediente» más bajo y angosto: pantalla inicial, Crear y Vincular con un mismo alto y ancho fijos
+   (WZ_ALTO y WZ_ANCHO en pila.js). Pie como el de las demás ventanas, márgenes más justos y filas de «Vincular» en dos líneas fijas. */
+body.sis .wz-main>.pnl-b{padding:14px 16px}
+body.sis .page.wnv #wz-vres .tbl td{padding-top:3px;padding-bottom:3px}
+
+/* 2026-12-04 · En «Crear o vincular expediente», las opciones (Crear / Vincular y Desde un trámite de sissol / Desde un
+   documento externo) van en letra normal, sin negrilla. */
+body.sis :is(.page.wnv,.wz-mdl) .opt h4{font-weight:400}
+
+/* 2026-12-04 · «Reportes jurídicos» un poco más alta (RP_ALTO en pila.js): el contenido se estira hasta el pie, sin hueco abajo;
+   las dos filas de recuadros reparten el alto por igual. */
+body.sis #content>.page.rp-page.wpos:not(.wsized){display:flex;flex-direction:column}
+body.sis #content>.page.rp-page.wpos>#rp-body{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+body.sis #content>.page.rp-page.wpos #rp-body>.rp-grid{flex:1 1 auto;grid-auto-rows:1fr}
+body.sis .rp-est>.pnl-b{display:flex;flex-direction:column}
+body.sis .rp-est .tbl.dense{flex:1 1 auto}

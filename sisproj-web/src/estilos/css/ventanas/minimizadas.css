@@ -1,0 +1,26 @@
+/* SISPROJ · css/ventanas/minimizadas.css · Barra de ventanas minimizadas (abajo) y controles de las ventanas de atrás */
+
+/* =====================================================================
+   2026-12-01 · VENTANAS: barra de MINIMIZADAS abajo; las de atrás con «_ □ ×»; tamaño solo desde las 4 esquinas
+   ===================================================================== */
+.tkb{display:flex;flex:none;height:31px;align-items:center;gap:4px;padding:0 6px;background:linear-gradient(#FFFFFF,#DFE8F6);border-top:1px solid #99BBE8;overflow-x:auto;scrollbar-width:none}
+body.tkon .tkb{display:flex}
+body.sis{--tkh:31px} /* la barra de abajo queda fija siempre (con o sin ventanas minimizadas) */
+body.sis .ws-back{cursor:default}
+body.sis .ws-grip{position:absolute;left:0;right:0;top:0;height:22px;z-index:1;cursor:move}
+body.sis .ws-ctl{display:inline-flex;gap:1px;align-items:center;flex:none}
+body.sis .ws-ctl .ws-x{width:19px;height:19px;cursor:pointer}
+body.sis .ws-ctl.ws-xa{background:#20315F}
+body.sis .ws-bar{height:24px}
+.win-rsz{position:absolute;z-index:8;background:none;width:auto;height:auto;top:auto;right:auto;bottom:auto;left:auto}
+.win-rsz[data-d="nw"]{top:0;left:0;width:10px;height:10px;cursor:nwse-resize}
+.win-rsz[data-d="ne"]{top:0;right:0;width:10px;height:10px;cursor:nesw-resize}
+.win-rsz[data-d="sw"]{bottom:0;left:0;width:10px;height:10px;cursor:nesw-resize}
+.win-rsz[data-d="se"]{bottom:0;right:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 0 45%,#99BBE8 45% 52%,transparent 52% 62%,#99BBE8 62% 69%,transparent 69% 79%,#99BBE8 79% 86%,transparent 86%)}
+.ws-back .win-rsz[data-d="se"]{background:none}
+
+/* =====================================================================
+   2026-12-02 · TODAS las minimizadas a la vista y en el orden en que se minimizaron (también los visores de documentos):
+   las pestañas se encogen para caber (antes, las que no cabían quedaban ocultas fuera de la barra)
+   ===================================================================== */
+.tkb .tk{flex:0 1 180px;min-width:64px;max-width:180px}

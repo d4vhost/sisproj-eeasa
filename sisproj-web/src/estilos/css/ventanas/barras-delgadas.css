@@ -1,0 +1,35 @@
+/* SISPROJ · css/ventanas/barras-delgadas.css · Barras de título delgadas en todas las ventanas */
+
+/* =====================================================================
+   2026-12-10 · BARRAS DE TÍTULO MÁS DELGADAS (pedido del usuario: «las siento muy gruesas»)
+   En TODAS las ventanas (pantallas como ventana, expediente, ventanas emergentes, visores, paneles laterales y las de atrás):
+   alto de 24 px (antes 30–32 px), letra de 12 px (antes 13–13,5 px), logo de 16 px (antes 20 px) y «_ □ ×» de 17 px (antes 19 px).
+   El logo y «_ □ ×» van centrados en la barra. Se carga al final para que mande sobre las reglas anteriores.
+   ===================================================================== */
+/* Pantallas como ventana (Pendientes, Bandeja sissol, Expedientes, Reportes…) */
+body.sis .page>.ph{min-height:24px;padding:1px 80px 1px 29px}
+body.sis .page>.ph::before{left:7px;top:calc(50% - 8px);width:16px;height:16px}
+body.sis .page>.ph h1{font-size:12px;line-height:1.3}
+body.sis .page>.ph .acts .btn{height:19px;padding:0 7px;font-size:11.5px}
+body.sis .page>.ph>.win-ctl{top:calc(50% - 8.5px);right:5px}
+/* Expediente abierto */
+body.sis .xwin .dh-top,body.sis .xwin>.dh-top{min-height:24px;padding:1px 4px 1px 7px;gap:6px}
+body.sis .xwin .dh-top>.dh-tt{font-size:12px;line-height:1.3}
+body.sis .xwin .dh-top>.dh-tt .mono{font-size:12.5px}
+body.sis .xwin .dh-top .dh-acts .btn,body.sis .dh-top .btn.sm{height:19px}
+/* Ventanas emergentes, visores y paneles laterales */
+body.sis .mdl-h,body.sis .mdl.mwin>.mdl-h{min-height:24px;padding:1px 4px 1px 7px;gap:7px}
+body.sis .mdl-h h2,body.sis .mdl.mwin>.mdl-h h2{font-size:12px;line-height:1.3}
+/* el subtítulo va en la MISMA línea del título (separado por «·»), para que la barra no crezca a dos líneas */
+body.sis .mdl-h>.grow{display:flex;align-items:baseline;gap:7px;min-width:0;overflow:hidden}
+body.sis .mdl-h>.grow>h2{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sis .mdl-h .sub{flex:0 10 auto;min-width:0;font-size:11px;margin-top:0;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sis .mdl-h .sub::before{content:'·';margin-right:7px}
+body.sis .drw-h{min-height:24px;padding:1px 4px 1px 7px}
+body.sis .mdl-h::before,body.sis .drw-h::before,body.sis .xwin .dh-top::before{width:16px;height:16px}
+/* «_ □ ×» */
+body.sis .win-ctl button,body.sis .page>.ph .win-ctl button,body.sis .xwin .dh-top .win-ctl button,.xtb{width:17px;height:17px}
+body.sis .ws-ctl .ws-x{width:17px;height:17px}
+/* Ventanas de atrás (asoman con su barra) */
+body.sis .ws-bar{height:20px;font-size:11.5px}
+body.sis .ws-bar svg.i{width:12px;height:12px}

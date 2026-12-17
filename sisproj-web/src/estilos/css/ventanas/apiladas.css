@@ -1,0 +1,205 @@
+/* SISPROJ · css/ventanas/apiladas.css · Ventanas apiladas: la nueva encima; las anteriores asoman detrás */
+
+/* =====================================================================
+   VENTANAS APILADAS COMO EN LA SISSOL (2026-11-30 · v6): la nueva se abre encima de la anterior, en cascada de 20 px
+   (Desktop.cascade de la SISSOL); las anteriores asoman detrás con su barra de título; la misma sección no se duplica.
+   ===================================================================== */
+body.sis .content{position:relative}
+body.sis .ws-back{position:absolute;z-index:0;isolation:isolate;top:calc(10px + var(--o) + var(--y,0px));left:calc(12px + var(--o) + var(--x,0px));right:calc(12px + var(--r) - var(--x,0px));bottom:calc(10px - var(--y,0px));background:#DFE8F6;border:1px solid #20315F;border-radius:3px;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer;overflow:hidden}
+body.sis .ws-bar{height:20px;background:#20315F;color:#fff;display:flex;align-items:center;gap:7px;padding:0 4px 0 10px;font:700 12px Tahoma,Arial,sans-serif;opacity:.85}
+body.sis .ws-back:hover .ws-bar{opacity:1}
+body.sis .ws-bar svg.i{width:13px;height:13px}
+body.sis .ws-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sis .ws-x{width:16px;height:16px;border:1px solid rgba(255,255,255,.55);border-radius:2px;display:grid;place-items:center}
+body.sis .ws-x:hover{background:#E50000;border-color:#E50000}
+body.sis .ws-x svg.i{width:10px;height:10px}
+body.sis #content>.page:has(>.ph),body.sis #content>.xwin{position:relative}
+body.sis #content.stk>.page:has(>.ph),body.sis #content.stk>.xwin{margin-top:calc(10px + var(--ws));margin-left:calc(12px + var(--ws))}
+body.wmax .ws-back{display:none}
+body.wmax #content.stk>.page:has(>.ph),body.wmax #content.stk>.xwin{margin:0}
+/* Expediente abierto como ventana: la primera línea (código, estado y acciones) es la barra de título */
+body.sis .xwin{margin:10px 12px 34px;background:#DFE8F6;border:1px solid #20315F;border-radius:3px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.sis .xwin .dh{padding:0 12px;border-radius:2px 2px 0 0}
+body.sis .xwin .dh-top{background:#20315F;margin:0 -12px 8px;padding:3px 6px 3px 10px;min-height:32px;border-radius:2px 2px 0 0}
+body.sis .xwin .dh-top>.mono.b{color:#fff!important}
+body.sis .xwin .dh-top>.btn.ghost,body.sis .xwin .dh-top>.btn.ghost svg.i{color:#fff}
+body.sis .xwin .dh-top .dh-acts .btn{height:24px}
+body.sis .xwin .dh-top .win-ctl button{border-color:rgba(255,255,255,.55);background:transparent;color:#fff}
+body.sis .xwin .dh-top .win-ctl button:hover{background:rgba(255,255,255,.18);border-color:#fff}
+body.sis .xwin .dh-top .win-ctl button.cl:hover{background:#E50000;border-color:#E50000}
+body.sis .xwin .dh .tabs{margin:0 -12px;padding:4px 12px 0!important}
+body.sis .xwin #dtab{padding:10px 8px 8px!important;max-width:none}
+body.wmax .xwin{margin:0;border-radius:0}
+
+/* =====================================================================
+   2026-12-02 · EXPEDIENTE ABIERTO
+   La barra azul solo dice «Expediente: código» (se puede seleccionar; no mueve la ventana) y lleva «_ □ ×».
+   El tipo (Fiscalía…), el estado, la prioridad, «Actualizar información» y «⋮» (imprimir ficha, copiar enlace, copiar código)
+   van dentro del expediente, en la primera línea. La ventana es un poco más ancha y más alta; «Atrás» queda abajo.
+   ===================================================================== */
+body.sis .xwin .dh-top>.dh-tt{color:#fff;font:700 13px Tahoma,Arial,sans-serif;cursor:text;user-select:text;white-space:nowrap}
+body.sis .xwin .dh-top>.dh-tt .mono{font-size:13.5px;letter-spacing:.02em}
+body.sis .xwin .dh-top{min-height:30px}
+.dh-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 0}
+.dh-bar .dh-acts .btn.sm{height:26px}
+body.sis #content>.xwin.wpos{display:flex;flex-direction:column}
+body.sis #content>.xwin.wpos>.dh{flex:none}
+body.sis #content>.xwin.wpos>#dtab{flex:1 0 auto;display:flex;flex-direction:column;margin-left:0;margin-right:0;width:auto;align-self:stretch}
+body.sis #content>.xwin.wpos>#dtab>*{flex:none}
+body.sis #content>.xwin.wpos>#dtab>.dt-foot{margin-top:auto}
+body.sis #content>.xwin.wpos>#dtab>:nth-last-child(2):not(.dt-foot){margin-bottom:18px} /* «Atrás» separado del contenido como antes */
+
+/* =====================================================================
+   2026-12-03 · EXPEDIENTE ABIERTO MÁS CHICO Y COMPACTO
+   Ventana de 1400 × 680 px (pila.js · WS_ANCHO y XP_ALTO; antes 1560 × 780 y 1320 × 680): el encabezado queda fijo y el contenido de cada pestaña se desplaza dentro.
+   Maximizada ocupa toda la pantalla. El Nº de causa va en la misma fila que Responsable, Apertura y Próxima actividad.
+   ===================================================================== */
+body.sis #content>.xwin.wpos:not(.wsized){height:var(--gh)}
+body.wmax #content>.xwin.wpos:not(.wsized){height:100%}
+body.sis #content>.xwin.wpos:not(.wsized)>.dh{flex:none}
+body.sis #content>.xwin.wpos:not(.wsized)>#dtab{flex:1 1 auto;min-height:0;overflow:auto}
+.dh-meta.m4.dh-m5{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,1.6fr)}
+.dh-meta.m4.dh-m5>div:nth-child(n){border-right:1px solid var(--line);border-bottom:0}
+.dh-meta.m4.dh-m5>div:last-child{border-right:0}
+
+/* Reparación integral compacta (reparacion.js): montos en una línea y cada pago en una sola fila */
+.rep-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:8px;font-size:13px}
+.rep-line .k{color:var(--muted)}
+.rep-tbl{table-layout:fixed}
+.rep-tbl td{vertical-align:middle;overflow:hidden}
+.rep-tbl td svg.i{width:14px;height:14px;vertical-align:-2px}
+body.sis .rep-c>.pnl-b{padding:8px 12px}
+
+/* 2026-12-03 · PESTAÑAS AGRUPADAS DEL EXPEDIENTE (pestanas.js)
+   Resumen = solo lectura: cada recuadro lleva, a la derecha de su título, el enlace a la pestaña donde se ve completo y se actualiza. */
+.rs-go{display:inline-flex;align-items:center;gap:1px;font-size:11.5px;font-weight:600;color:#15428B;text-decoration:none;white-space:nowrap}
+.rs-go:hover{text-decoration:underline}
+.rs-go svg.i{width:13px;height:13px}
+.rs .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rs .g4>.pnl{display:flex;flex-direction:column}
+.rs .g4 .pnl-h h3{font-size:12.5px}
+.rs-l{display:flex;flex-direction:column;gap:3px;font-size:12.5px;line-height:1.45;padding:8px 12px 10px}
+.rs-i{min-width:0}
+.rs-i .k{color:var(--muted)}
+.rs .pnl-b>.dl{gap:8px 18px}
+@media (max-width:1100px){ .rs .g4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* «Datos y partes»: el formulario de datos va aquí mismo, en 3 columnas; en solo lectura los campos quedan bloqueados */
+.ed-fs{border:0;margin:0;padding:0;min-width:0}
+.ed-inl .fgrid>.c6{grid-column:span 4}
+.ed-inl .fgrid{gap:10px 14px}
+.ed-inl .fgrid>.sec-title{margin:6px 0 -4px!important}
+.ed-fs:disabled :is(.inp,.sel){background:#F7F9FC;color:#333;opacity:1}
+/* «Actuaciones y plazos»: los grupos de plazos dentro de un solo recuadro */
+/* Resumen v2: un recuadro por pestaña (clic = ir a esa pestaña). «Datos y partes» arriba, a todo el ancho; abajo los otros 4. */
+.rs.stack{gap:12px}
+.rs .grid{gap:12px}
+.rs-card{cursor:pointer;transition:border-color .12s,box-shadow .12s}
+.rs-card:hover{border-color:#5B8BD0;box-shadow:0 0 0 1px #5B8BD0}
+.rs-card .pnl-h{padding-top:5px;padding-bottom:5px}
+body.sis .rs .rs-l{padding:8px 12px 10px;gap:2px}
+.rs-i.ellipsis{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;margin-top:6px}
+.rs-cols>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rs-ct{font-size:11px;font-weight:700;color:#15428B;text-transform:uppercase;letter-spacing:.04em;padding-bottom:3px;margin-bottom:2px;border-bottom:1px solid #DFE8F6}
+.rs-ant{margin-top:8px;padding-top:6px;border-top:1px solid #DFE8F6;font-size:12.5px;line-height:1.45;color:var(--text-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rs-ant .k{color:var(--muted)}
+/* etapas en una franja baja */
+.rs-stp{padding:0 0 2px}
+.rs-stp .stp{gap:2px;font-size:11.2px}
+.rs-stp .stp .o{width:20px;height:20px;font-size:10px}
+.rs-stp .stp::before{top:9px;left:calc(-50% + 12px);right:calc(50% + 12px)}
+.rs-stp .stp.cur .o{box-shadow:0 0 0 3px rgba(21,66,139,.12)}
+.rs-stp .stp .o svg.i{width:11px;height:11px}
+@media (max-width:1100px){ .rs-cols{grid-template-columns:minmax(0,1fr)} }
+
+/* =====================================================================
+   2026-12-03 · PIE DEL EXPEDIENTE: el ÚNICO «Guardar cambios» (antes «Descartar / Guardar» dentro de cada recuadro).
+   A la izquierda, qué está sin guardar (y en qué sección); el botón se habilita solo cuando hay cambios.
+   ===================================================================== */
+body.sis .xwin>.xw-foot{flex:none;display:flex;align-items:center;gap:10px;padding:6px 10px;background:#E0ECFF;border-top:1px solid #99BBE8;font-size:12.5px}
+.xw-st{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xw-pend{display:inline-flex;align-items:center;gap:6px;color:#8A5300}
+.xw-pend svg.i{width:14px;height:14px;color:#D98200}
+body.sis .xwin .dh-top{gap:8px}
+
+/* =====================================================================
+   2026-12-03 · RESUMEN A TODO EL ALTO DE LA VENTANA
+   «Datos y partes» arriba; los 4 recuadros de abajo se estiran hasta el pie y se llenan con lo más reciente
+   (pestanas.js quita lo que no cabe, sin cortar líneas). Si la ventana es chica, el Resumen se desplaza.
+   ===================================================================== */
+body.sis #content>.xwin.wpos>#dtab>.rs{flex:1 0 auto;display:flex;flex-direction:column}
+.rs>.g4{flex:1 1 0;min-height:150px}
+.rs .g4>.pnl{min-height:0;overflow:hidden}
+.rs .g4 .rs-l{flex:1 1 auto;min-height:0;overflow:hidden}
+.rs .g4 .rs-l>*{flex:none} /* las líneas no se aplastan: lo que no cabe se quita entero */
+.rs-sub{margin-top:6px;padding-top:5px;border-top:1px solid #DFE8F6;font-size:11px;font-weight:700;color:#15428B;text-transform:uppercase;letter-spacing:.04em}
+.rs-li{display:flex;gap:8px;font-size:12.5px;line-height:1.5;min-width:0}
+.rs-li .d{flex:none;width:72px;color:var(--muted)}
+.rs-li .t{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rs-li.bad .d,.rs-li.bad .t{color:var(--bad)}
+.rs-li.ok .d,.rs-li.warn .d{width:16px}
+.rs-li.ok .d{color:#3A7300}
+.rs-li.warn .d{color:#D98200}
+.rs-li .d svg.i{width:13px;height:13px;vertical-align:-2px}
+
+/* =====================================================================
+   2026-12-03 · PESTAÑAS A TODO EL ALTO DE LA VENTANA (Documentos adjuntos, Actuaciones y plazos, Resolución y archivo)
+   .xf ocupa el alto que queda en la ventana. En .xf-sc cada tabla se desplaza por dentro (encabezado fijo) y la pestaña no;
+   si la ventana es muy chica, la pestaña se desplaza. Sin colores: solo el plazo vencido va en rojo.
+   ===================================================================== */
+body.sis #content>.xwin.wpos>#dtab>.xf{flex:1 1 0}
+body.sis #content>.xwin.wpos>#dtab>.xf.xf-sc{min-height:430px}
+body.sis #content>.xwin.wpos>#dtab>.xf.xf-sc.xf-2{min-height:250px} /* listas paginadas: en pantallas bajas el paginador sigue a la vista */
+.xf{display:flex;flex-direction:column;gap:12px;min-width:0}
+.xf .pnl{margin:0}
+.xf-tp{display:flex;flex-direction:column;min-height:0}
+.xf-tp>.tbl-wrap{flex:1 1 auto;min-height:0;overflow:auto}
+.xf-tp>.pnl-h,.xf-tp>.pnl-f,.xf-tp>.pnl-b{flex:none}
+.xf .tbl-wrap thead th{position:sticky;top:0;z-index:2}
+/* 2026-12-10 · Documentos adjuntos y Actuaciones y plazos: dos recuadros LADO A LADO (izquierda / derecha), a todo el alto de la
+   ventana y siempre del mismo tamaño, haya o no datos; la lista se desplaza por dentro (buscador y encabezado fijos).
+   Sin botones en las filas: doble clic = el detalle en una ventana aparte. */
+.xf.xf-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:12px}
+.xf-2>.xf-tp{min-height:0;min-width:0}
+.xf-tp>.toolbar{flex:none}
+.ds-tbl{table-layout:fixed}
+.ds-tbl td{vertical-align:middle;overflow:hidden}
+.xf-2 tr.ds-vac td{color:var(--muted);background:none!important;cursor:default}
+/* 2026-12-10 · Listas paginadas del expediente (como «Vincular»): la tabla llena el recuadro con filas vacías y el paginador
+   de la SISSOL queda abajo. */
+.ds-pnl>.ds-lst{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.ds-lst>.tbl-wrap{flex:1 1 auto;min-height:0;overflow:auto;background:#fff}
+.ds-lst>.pager{flex:none;margin-top:auto}
+.xf-2 tr.ds-fill td{background:none!important;cursor:default}
+.xf-2 tr.ds-fill:hover td{background:none!important}
+/* (v6) cada celda en dos líneas de alto fijo y sin negrilla: todas las filas miden lo mismo en los cuatro recuadros */
+.ds-tbl td>div{height:18px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.ds-tbl td>div.sub2{height:16px;line-height:16px;margin-top:1px}
+.ds-tbl td .bdg{height:17px;line-height:15px;vertical-align:1px}
+.ds-tbl td .sub2 svg.i{width:12px;height:12px;vertical-align:-2px;margin-right:3px}
+.act-tbl .sub2 svg.i{width:12px;height:12px;vertical-align:-2px;margin-right:1px}
+@container app (max-width:1000px){ .xf.xf-2{grid-template-columns:minmax(0,1fr);grid-template-rows:none} .xf-2>.xf-tp{min-height:260px} }
+.plz-tbl,.act-tbl{table-layout:fixed}
+.plz-tbl td,.act-tbl td{vertical-align:middle;overflow:hidden}
+.plz-tbl tr.plz-ok td{color:var(--muted)}
+.plz-tbl tr.plz-ok td .b{font-weight:500}
+.t-bad{color:var(--bad);font-weight:600}
+/* Resolución y archivo: los dos recuadros hasta el pie; las observaciones crecen y los botones quedan abajo */
+.xf-res{flex:1 1 auto;align-items:stretch}
+.xf-res>.pnl{display:flex;flex-direction:column;min-height:0}
+.xf-res>.pnl>.pnl-b{flex:1 1 auto;display:flex;flex-direction:column}
+.xf-res .fgrid.xf-g{flex:1 1 auto}
+.xf-res .xf-obs{display:flex;flex-direction:column;align-self:stretch}
+.xf-res .xf-obs>.ta{flex:1 1 auto;min-height:32px;resize:none}
+body.sis .xf-res .fgrid{row-gap:8px}
+.xf-res>.pnl>.pnl-f{flex:none}
+.xf-list{flex:1 1 auto;min-height:0;overflow:auto}
+
+/* Historial del expediente: la línea de tiempo completa a todo el alto; el resumen a la derecha */
+.th{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px}
+.th-main{display:flex;flex-direction:column;min-height:0;min-width:0;margin:0}
+.th-main>.toolbar,.th-main>.fchips{flex:none}
+.th-sc{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 18px}
+.th-side{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.th-side>*{flex:none;margin:0!important}
+

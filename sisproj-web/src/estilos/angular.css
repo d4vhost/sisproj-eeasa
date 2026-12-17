@@ -1,0 +1,65 @@
+/* SISPROJ · estilos/angular.css · Ajustes para las ventanas vivas de Angular (se carga después de los estilos del prototipo).
+   En el prototipo, las ventanas de atrás eran copias; aquí cada ventana es su pantalla real, siempre viva:
+   todas comparten el escritorio (#content), cada una en su lugar de la escalera (--gl, --gt, --gw), movida (--x, --y)
+   y en su orden (--z). La de adelante recibe los clics; las de atrás tienen una tapa que las trae al frente. */
+
+html,body{height:100%}
+sp-root{display:block;height:100%}
+
+/* ---------- Escritorio ---------- */
+body.sis #content{position:relative;overflow:hidden}
+body.sis #content>.desk{position:absolute;inset:0;z-index:0}
+
+/* ---------- Ventanas ---------- */
+body.sis #content>.sp-ven.wpos{position:absolute;margin:0!important;left:calc(var(--gl) + var(--x,0px));top:calc(var(--gt) + var(--y,0px));z-index:var(--z,1);max-width:none}
+body.sis #content>.sp-ven.wpos:not(.wsized):not(.sp-max){width:var(--gw)!important}
+body.sis #content>.sp-ven.sp-min{display:none!important}
+
+/* Maximizada: ocupa todo el escritorio (las demás quedan atrás, ocultas mientras está al frente) */
+body.sis #content>.sp-ven.sp-max{left:0!important;top:0!important;right:0;bottom:0;width:auto!important;height:auto!important;min-height:0!important;border-radius:0}
+body.sis #content>.sp-ven.sp-max.wfit{height:var(--gfit)!important;bottom:auto}
+body.sis #content>.sp-ven.sp-max>.win-rsz{display:none}
+body.wmax #content>.sp-ven:not(.sp-max){display:none!important}
+body.wmax #content>.desk{display:none}
+
+/* Esquinas para cambiar el tamaño: las del prototipo (minimizadas.css y bordes-y-genio.css), por encima de la tapa */
+body.sis #content>.sp-ven>.win-rsz{z-index:30}
+
+/* Ventanas de atrás: se ven con su contenido real; un clic las trae al frente (y desde la barra azul se arrastran) */
+body.sis #content>.sp-ven>.sp-tapa{display:none}
+body.sis #content>.sp-ven.sp-atras>.sp-tapa{display:block;position:absolute;inset:0;z-index:20;cursor:default;background:transparent}
+body.sis #content>.sp-ven.sp-atras>.ph>.win-ctl{z-index:25}
+body.sis #content>.sp-ven.sp-atras .dh-top>.win-ctl{position:relative;z-index:25}
+
+/* Pantallas angostas: una ventana a la vez, a todo el ancho */
+body.sis #content:has(>.sp-ven:not(.wpos)){overflow:auto}
+body.sis #content>.sp-ven:not(.wpos){position:relative;z-index:1}
+body.sis #content>.sp-ven.sp-atras:not(.wpos){display:none}
+
+/* ---------- Ventanas emergentes ---------- */
+#ovroot>.ov.sp-oculta{display:none}
+#ovroot>.ov>.mdl{position:relative}
+
+/* ---------- Menú flotante ---------- */
+sp-menu-flotante>.menu{position:fixed}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.menu .mh{padding:6px 10px 4px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+
+/* ---------- Filas que se marcan con un clic (doble clic abre) ---------- */
+.pend-tbl tbody tr:not(.vac){cursor:default}
+
+/* ---------- Visor de documentos reales (PDF con el visor del navegador, imágenes tal cual) ---------- */
+.pdfv.sp-real{padding:0;background:#525659;display:flex;align-items:center;justify-content:center}
+.pdfv.sp-real>iframe{width:100%;height:100%;border:0;display:block;background:#525659}
+.pdfv.sp-real>img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.pdfv.sp-real>.sp-vmsg{color:#DDDDDD;font-size:12.5px;display:flex;gap:8px;align-items:center;padding:20px;text-align:center}
+
+/* Título del panel lateral (como openDrawer del prototipo) */
+.drw-h h2.sp-drw-t{font-size:16px;font-weight:650;margin:0;line-height:1.3}
+
+/* ---------- Configuración de formularios: el editor ocupa el alto de la ventana (en el prototipo, toda el área); el árbol, el
+   lienzo y las propiedades se desplazan por dentro ---------- */
+body.sis #content>.sp-ven.fbw{display:flex;flex-direction:column}
+body.sis #content>.sp-ven.fbw.wpos:not(.wsized):not(.sp-max){height:var(--gh)}
+body.sis #content>.sp-ven.fbw>.fbw-b{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;position:relative}
+body.sis #content>.sp-ven.fbw>.fbw-b>.fb{min-height:0}

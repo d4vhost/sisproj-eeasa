@@ -1,0 +1,171 @@
+/* SISPROJ · css/sissol/colores.css · Tema SISSOL: colores de la familia SISSOL (ExtJS gtheme) */
+
+/* =====================================================================
+   TEMA SISSOL (2026-11-30 · v2). Dentro del sistema SOLO los colores de la SISSOL (tema ExtJS «gtheme»,
+   desktop.css y general.css): azules #20315F · #2C6DA0 · #15428B · #225599 · #157FCC · #99BBE8 · #B7D7F3 · #DFE8F6 ·
+   #E0ECFF · #E3F2FD; grises #333 · #444 · #666 · #999 · #B5B8C8 · #D0D0D0 · #E9E9E9 · #F1F1F1 · #F9F9F9; estados
+   rojo #E50000/#F44336, verde #58AA00, naranja #FF9C00, morado #9400BF (texto en su tono oscuro para que se lea).
+   Fondo del escritorio = fachada de la Corte con columnas doradas (antes la estatua de la Justicia y el Cotopaxi). Compacto: cabeceras, tablas y campos más delgados.
+   ===================================================================== */
+body.sis{--hd-h:44px}
+body.sis .content{background:#DFE8F6 var(--fondo) center 40%/cover no-repeat}
+/* Barra superior: barra de menús de la SISSOL */
+body.sis .hd{background:linear-gradient(#FFFFFF,#DFE8F6);border-bottom:1px solid #99BBE8;padding:0 12px 0 8px;gap:8px}
+body.sis .hd-btn{width:30px;height:30px}
+body.sis .hd-btn .pip{top:-1px;right:-5px;height:15px;min-width:15px;font-size:9px}
+body.sis .hd-btn:hover,body.sis .hd-user:hover{background:#E0ECFF}
+body.sis .hd-back{height:26px;font-size:12px;border-color:#B5B8C8}
+body.sis .hd-back:hover{background:#E0ECFF;border-color:#99BBE8;color:#15428B}
+body.sis .gsearch input{height:28px;background:#fff;border-color:#B5B8C8;font-size:12.5px}
+body.sis .gsearch input:focus{border-color:#20315F;box-shadow:0 0 0 2px rgba(32,49,95,.2)}
+body.sis .gsearch>svg.i{top:6px;width:16px;height:16px}
+body.sis .gsearch kbd{top:5px}
+body.sis .hd-user .nm{font-size:12px}
+body.sis .hd-user .rl{font-size:10.5px}
+/* Menú lateral: panel de accesos de la SISSOL (barra de título azul, secciones en franja celeste, opción elegida como fila elegida) */
+body.sis .sb{background:#FFFFFF;color:#333;border-right:1px solid #99BBE8;font-weight:400}
+body.sis .sb-brand{background:#20315F;border-bottom:1px solid #20315F;padding:0 12px;gap:9px}
+body.sis .sb-brand .logo{width:30px;height:30px}
+body.sis .sb-brand .t1{color:#fff;font-size:14px;font-weight:700;letter-spacing:.05em}
+body.sis .sb-brand .t1 span{color:#fff;font-weight:500;margin-right:5px}
+body.sis .sb-brand .t1 b{color:#fff;font-weight:800}
+body.sis .sb-brand .t2{color:#fff;opacity:.9;font-size:10.5px}
+body.sis .sb-scroll{padding:0 0 10px;scrollbar-color:#B0B0B0 transparent}
+body.sis .sb-sec{background:linear-gradient(#FFFFFF,#E3F2FD);border-top:1px solid #99BBE8;border-bottom:1px solid #99BBE8;color:#15428B;padding:5px 14px;margin:6px 0 3px;font-size:10.5px;letter-spacing:.06em}
+body.sis .sb-scroll>.sb-sec:first-child{margin-top:0;border-top:0}
+body.sis .sb-item{height:29px;margin:1px 6px;width:calc(100% - 12px);padding:0 9px;gap:9px;color:#333;font-size:12.8px}
+body.sis .sb-item svg.i{color:#2C6DA0;width:16px;height:16px}
+body.sis .sb-item:hover{background:#E0ECFF;color:#000}
+body.sis .sb-item.on{background:#DFE8F6;color:#15428B;font-weight:650;box-shadow:inset 0 0 0 1px #99BBE8}
+body.sis .sb-item.on svg.i{color:#20315F}
+body.sis .sb-item.on::before{left:-6px;top:4px;bottom:4px;background:#20315F}
+body.sis .sb-item .cnt,body.sis .sb-item .cnt.red,body.sis .sb-item .cnt.amb{color:#15428B!important}
+body.sis .sb-item .num{color:#999}
+body.sis .sb-sub{border-left-color:#99BBE8;margin:1px 6px 4px 24px}
+body.sis .sb-sub a{color:#444;padding:5px 9px;font-size:12.3px}
+body.sis .sb-sub a:hover{background:#E0ECFF;color:#000}
+body.sis .sb-sub a.on{background:#DFE8F6;color:#15428B;font-weight:600}
+body.sis .sb-sub a.all{color:#666}
+body.sis .sb-foot{border-top:1px solid #99BBE8;background:linear-gradient(#FFFFFF,#E3F2FD);color:#646464;padding:6px 12px}
+body.sis .app.collapsed .sb-sec,body.sis .app .sb-sec{background-clip:padding-box}
+body.sis .app.collapsed .sb-sec{background:none;border:0;margin:4px 0}
+body.sis .app.collapsed .sb-sec::after{background:#99BBE8}
+@container app (max-width:1100px){ body.sis .app:not(.expanded-md) .sb-sec{background:none;border:0;margin:4px 0} body.sis .app .sb-sec::after{background:#99BBE8} }
+/* Banda de cada pantalla: cabecera de los formularios de la SISSOL (logo + título + descripción) */
+body.sis .page{padding:14px 18px 44px}
+body.sis .page>.ph{background:linear-gradient(#FFFFFF,#E9E9E9);border:1px solid #D0D0D0;border-radius:3px;padding:6px 12px 6px 54px;position:relative;min-height:46px;align-items:center;margin-bottom:10px;gap:10px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+body.sis .page>.ph::before{content:'';position:absolute;left:10px;top:6px;width:34px;height:34px;border-radius:3px;background:#fff var(--logo) center/contain no-repeat;border:1px solid #D0D0D0}
+body.sis .page>.ph h1{font-size:15.5px;color:#15428B;font-weight:700;letter-spacing:0}
+body.sis .page>.ph .sub{font-size:12px;color:#444;margin-top:1px}
+body.sis .page>.ph .eyebrow{font-size:10px;margin-bottom:1px;color:#666}
+@container app (max-width:640px){ body.sis .page>.ph{padding-left:12px} body.sis .page>.ph::before{display:none} }
+/* Expediente abierto: misma banda */
+body.sis .dh{background:linear-gradient(#FFFFFF,#E9E9E9);border-bottom:1px solid #99BBE8;padding:10px 18px 0}
+body.sis .dh h1{font-size:16px;color:#15428B;margin:5px 0 7px}
+body.sis .dh-meta{background:#fff;border-color:#D0D0D0;margin-bottom:8px}
+body.sis .dh-meta>div{padding:5px 12px;border-color:#D0D0D0}
+body.sis .dh-meta .k{font-size:10px}
+body.sis .dh-alert{padding:5px 10px;margin-bottom:8px}
+body.sis .dh .btn.sm{height:26px}
+/* Paneles: cabecera #E3F2FD con borde #99BBE8 (paneles de la SISSOL) */
+body.sis .pnl{border-color:#99BBE8;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+body.sis .pnl-h{background:#E3F2FD;border-bottom:1px solid #99BBE8;min-height:32px;padding:4px 12px;border-radius:2px 2px 0 0;gap:8px}
+body.sis .pnl-h h3{font-size:12.8px;color:#15428B;font-weight:700;gap:7px}
+body.sis .pnl-h h3 svg.i{color:#20315F;width:16px;height:16px}
+body.sis .pnl-h h3 .n{color:#15428B}
+body.sis .pnl-b{padding:12px 14px}
+body.sis .pnl-f{background:#E0ECFF;border-top-color:#99BBE8;padding:6px 12px}
+body.sis .kpi{border-color:#99BBE8;padding:8px 12px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+body.sis .kpi:hover{border-color:#20315F}
+body.sis .kpi .v{font-size:20px}
+body.sis .kpis{gap:10px}
+body.sis .li{padding:8px 14px}
+/* Barra de búsqueda y paginador: barra de herramientas #E0ECFF de la SISSOL */
+body.sis .toolbar{background:#E0ECFF;border-bottom-color:#99BBE8;padding:6px 10px;gap:6px}
+body.sis .pager{background:#E0ECFF;border-top-color:#99BBE8;padding:4px 10px;color:#333;font-size:12px}
+body.sis .pager .pg button{height:24px;min-width:26px;border-color:#99BBE8;font-size:11.5px}
+body.sis .pager .pg button.on{background:#20315F;border-color:#20315F}
+/* Tablas: grilla de la SISSOL (encabezado #E9E9E9 en negrita, filas alternas, fila elegida #DFE8F6) */
+body.sis .tbl{font-size:12.5px}
+body.sis .tbl th,body.sis .tbl th.stick,body.sis .tbl th.acts{height:28px;padding:0 8px;background:linear-gradient(#F9F9F9,#E9E9E9);color:#333;font-weight:700;font-size:11.5px;border-bottom:1px solid #D0D0D0}
+body.sis .tbl th{border-right-color:#D0D0D0}
+body.sis .tbl th.sorted{background:linear-gradient(#F9F9F9,#DFE8F6);color:#15428B}
+body.sis .tbl td{padding:6px 8px}
+body.sis .tbl.compact td{padding:5px 10px}
+body.sis .tbl tbody tr:nth-child(even) td{background:#F9F9F9}
+body.sis .tbl tbody tr:hover td,body.sis .tbl tbody tr:hover td.stick,body.sis .tbl tbody tr:hover td.acts{background:#E0ECFF}
+body.sis .tbl tbody tr.sel td,body.sis .tbl tbody tr.sel td.stick,body.sis .tbl tbody tr.sel td.acts,body.sis .tbl tbody tr.pick:hover td{background:#DFE8F6}
+body.sis .tbl tbody tr[style*="background"] td{background:transparent}
+@container app (max-width:640px){ body.sis .tbl.cards tbody tr:nth-child(even) td{background:#F9F9F9} }
+/* Pestañas de la SISSOL: franja #E3F2FD, pestaña #DFE8F6, elegida en blanco */
+body.sis .tabs{background:#E3F2FD;border-bottom:1px solid #99BBE8;padding-top:4px!important;gap:2px}
+body.sis .tab{height:26px;padding:0 10px;font-size:12.3px;border:1px solid #99BBE8;border-bottom:0;background:#DFE8F6;color:#15428B;margin-bottom:-1px;border-radius:3px 3px 0 0;gap:6px}
+body.sis .tab:hover{background:#E0ECFF;color:#15428B}
+body.sis .tab.on{background:#fff;color:#15428B;font-weight:700;border-color:#99BBE8;border-bottom:1px solid #fff;height:27px}
+/* 2026-12-10: solo la pestaña ELEGIDA va en negrilla; las demás en letra normal (antes 550, que con Arial/Tahoma se veía en negrilla) */
+body.sis .tab{font-weight:400}
+body.sis .tab .n,body.sis .tab.on .n{font-weight:inherit}
+body.sis .dh .tabs{margin:0 -18px;padding:4px 18px 0!important}
+body.sis .dh .tab{height:27px;padding:0 10px}
+body.sis .dh .tab.on{height:28px}
+/* Selector de opciones («Tareas: Nuevas · Atendidas…» de la SISSOL) */
+body.sis .seg{background:#fff;border-color:#99BBE8;padding:1px}
+body.sis .seg button{height:24px;font-size:12px;color:#333}
+body.sis .seg button.on{background:#DFE8F6;color:#15428B;box-shadow:inset 0 0 0 1px #99BBE8}
+/* Botones y campos más delgados */
+body.sis .btn{height:28px;padding:0 11px;font-size:12.5px;gap:6px;border-color:#B5B8C8;color:#333}
+body.sis .btn:hover{background:#E0ECFF;border-color:#99BBE8}
+body.sis .btn svg.i{width:15px;height:15px}
+body.sis .btn.pri{background:#2C6DA0;border-color:#2C6DA0;color:#fff}
+body.sis .btn.pri:hover{background:#225599;border-color:#225599}
+body.sis .btn.ghost{border-color:transparent;background:transparent;color:#444}
+body.sis .btn.ghost:hover{background:#E0ECFF}
+body.sis .btn.dan{color:#E50000;border-color:#F5B5B5}
+body.sis .btn.dan:hover{background:#FDECEC}
+body.sis .btn.dan.solid{background:#E50000;border-color:#E50000;color:#fff}
+body.sis .btn.sm{height:24px;padding:0 8px;font-size:12px}
+body.sis .btn.xs{height:22px;padding:0 6px;font-size:11.5px}
+body.sis .btn.icon{width:28px;padding:0}
+body.sis .btn.sm.icon{width:24px}
+body.sis .btn.xs.icon{width:22px}
+body.sis .inp,body.sis .sel{height:28px;font-size:12.8px;border-color:#B5B8C8;padding:0 8px}
+body.sis .sel{padding-right:26px}
+body.sis .ta{border-color:#B5B8C8;font-size:12.8px;padding:6px 8px;min-height:64px}
+body.sis .inp.sm,body.sis .sel.sm{height:26px;font-size:12.3px}
+body.sis .inp-ic .inp{padding-left:30px}
+body.sis .inp-ic>svg.i{left:9px;width:15px;height:15px}
+body.sis .inp:focus,body.sis .sel:focus,body.sis .ta:focus{border-color:#20315F;box-shadow:0 0 0 2px rgba(32,49,95,.2)}
+body.sis .fld{gap:3px}
+body.sis .fld>label,body.sis .fld>.lb{font-size:12px}
+body.sis .fgrid{gap:10px 14px}
+body.sis .bdg{height:20px;padding:0 7px;font-size:11px}
+body.sis .alert{padding:7px 12px;font-size:12.5px}
+body.sis .dl{gap:10px 18px}
+/* Ventanas: barra de título #20315F con texto blanco y marco azul (ventanas de la SISSOL) */
+body.sis .mdl{background:#20315F;border:1px solid #20315F;padding:0 4px 4px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+body.sis .mdl-h{background:#20315F;border-bottom:0;padding:6px 6px 6px 8px;align-items:center;color:#fff}
+body.sis .mdl-h h2{color:#fff;font-size:13.5px;font-weight:700}
+body.sis .mdl-h .sub{color:#fff;opacity:.92;font-size:12px;margin-top:1px}
+body.sis .mdl-h .sub *{color:inherit}
+body.sis .mdl-h a{color:#fff;text-decoration:underline}
+body.sis .mdl-h .btn.ghost{color:#fff}
+body.sis .mdl-h .btn.ghost:hover{background:#2C6DA0}
+body.sis .mdl-b{background:#fff}
+body.sis .mdl-f{background:#E0ECFF;border-top:1px solid #99BBE8;border-radius:0;padding:6px 10px}
+body.sis .drw{border-left:4px solid #20315F}
+body.sis .drw-h{background:#20315F;color:#fff;border-bottom:0;align-items:center;padding:8px 12px}
+body.sis .drw-h .muted,body.sis .drw-h .small{color:#fff!important;opacity:.92}
+body.sis .drw-h .btn.ghost{color:#fff}
+body.sis .drw-h .btn.ghost:hover{background:#2C6DA0}
+body.sis .drw-f{background:#E0ECFF;border-top-color:#99BBE8;padding:6px 10px}
+/* Menús desplegables */
+body.sis .menu{border-color:#99BBE8}
+body.sis .menu button,body.sis .menu a{padding:5px 10px;font-size:12.5px}
+body.sis .menu button:hover,body.sis .menu a:hover{background:#E0ECFF}
+/* Visor de PDF: barra oscura con botones sin fondo */
+body.sis .pdfbar{padding:5px 10px}
+body.sis .pdfbar .btn{background:transparent;border-color:transparent;color:#DDDDDD}
+body.sis .pdfbar .btn:hover{background:rgba(255,255,255,.1)}
+/* Números con color según el origen: el naranja en su tono oscuro para que se lea */
+body.sis .o-num.ext{color:#A86400}
+body.sis .tbl .code{color:#15428B}

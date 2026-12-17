@@ -1,0 +1,27 @@
+/* SISPROJ · css/ventanas/mover-y-tamano.css · Mover (solo la barra azul) y cambiar el tamaño (solo las 4 esquinas) */
+
+/* =====================================================================
+   VENTANAS QUE SE MUEVEN (2026-12-02): SOLO arrastrar la barra de título azul (.ph) mueve la ventana; SOLO las
+   4 esquinas cambian su tamaño; doble clic en la barra la maximiza. Detrás se ve el contenido real de las otras.
+   ===================================================================== */
+body.sis #content>.page:has(>.ph)>.ph,body.sis #content>.xwin .dh-top{cursor:move}
+body.sis #content>.page:has(>.ph)>.ph :is(button,a,input,select,.win-ctl,.acts),body.sis #content>.xwin .dh-top :is(button,a,input,select,.win-ctl,.dh-acts,.badge,.bdg){cursor:auto}
+body.sis #content>.page:has(>.ph)>.ph .btn,body.sis #content>.xwin .dh-top .btn,body.sis .win-ctl button{cursor:pointer}
+body.wdrag,body.wdrag *{cursor:move!important;user-select:none!important}
+body.wrsz-nwse,body.wrsz-nwse *{cursor:nwse-resize!important;user-select:none!important}
+body.wrsz-nesw,body.wrsz-nesw *{cursor:nesw-resize!important;user-select:none!important}
+.win-rsz{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;z-index:7;background:linear-gradient(135deg,transparent 0 45%,#99BBE8 45% 52%,transparent 52% 62%,#99BBE8 62% 69%,transparent 69% 79%,#99BBE8 79% 86%,transparent 86%)}
+body.sis .wsized{overflow:auto}
+body.sis .wsized>.ph,body.sis .wsized>.dh>.dh-top{position:sticky;top:0;z-index:6}
+body.sis .page.wsized>.ph{margin-top:0}
+body.wmax #content>.page:has(>.ph),body.wmax #content>.xwin{left:0!important;top:0!important;width:auto!important;height:auto!important;overflow:visible}
+body.wmax .win-rsz{display:none}
+/* Ventanas de atrás con su contenido */
+body.sis .ws-back.snap{background:#DFE8F6}
+body.sis .ws-snap{pointer-events:none;height:100%;overflow:hidden}
+body.sis .ws-snap>.page,body.sis .ws-snap>.xwin{margin:0!important;border:0!important;box-shadow:none!important;max-width:none!important;min-height:100%;position:static!important;width:auto!important;height:auto!important;border-radius:0}
+body.sis .ws-snap>.page>.ph{padding-right:72px}
+body.sis .ws-xa{position:absolute;top:5px;right:6px;z-index:2;color:#fff;background:#20315F}
+body.sis .ws-back.snap:hover{box-shadow:0 4px 18px rgba(0,0,0,.35)}
+/* 2026-12-02 · El nombre de la ventana es texto: se puede seleccionar (no mueve la ventana); el resto de la barra azul sí la mueve */
+body.sis #content>.page:has(>.ph)>.ph h1{cursor:text;user-select:text}

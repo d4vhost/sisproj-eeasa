@@ -1,0 +1,187 @@
+/* SISPROJ · css/correcciones.css · Correcciones de las abogadas de Asesoría Jurídica (rondas 2026-11) */
+
+/* ---------- Ajustes adicionales ---------- */
+.tbl .stick{position:sticky;left:0;z-index:2;background:#fff}
+.tbl th.stick{z-index:3;background:var(--surface-2)}
+.tbl tbody tr:hover td.stick{background:#F9F9F9}
+.tbl tbody tr.sel td.stick{background:var(--brand-50)}
+.chip.x{}
+@container app (max-width:640px){ .tbl.cards td.stick{position:static} .grid[style*="grid-template-columns:240px"],#bu-grid,#ag-grid,#ag-alr,#np-grid,#tl-grid{grid-template-columns:minmax(0,1fr)!important} #ag-grid aside{display:none} }
+@container app (max-width:1000px){ #np-grid{grid-template-columns:minmax(0,1fr)!important} }
+@container app (max-width:900px){ #bu-grid,#ag-alr,#np-grid,#tl-grid{grid-template-columns:minmax(0,1fr)!important} }
+.show-md{display:none}
+@container app (max-width:1180px){ .show-md{display:inline-flex} }
+[data-drop].drag-over{outline:2px solid var(--brand-500);outline-offset:-4px;background:var(--brand-50)}
+.fb-r.closed{display:none}
+
+.hd-user .rl{white-space:nowrap}
+.tbl th.acts,.tbl td.acts{position:sticky;right:0;z-index:2;background:#fff;box-shadow:-1px 0 0 var(--line)}
+.tbl th.acts{background:var(--surface-2);z-index:3}
+.tbl tbody tr:hover td.acts{background:#F9F9F9}
+.tbl tbody tr.sel td.acts{background:var(--brand-50)}
+.dh .tab{height:40px;padding:0 10px}
+
+/* ---------- Pulido de presentación: tablas en pantallas de portátil y barra del prototipo ---------- */
+@container app (max-width:1740px){ .tbl:not(.compact) td:not(.acts) .bdg{white-space:normal;height:auto;min-height:22px;padding-top:3px;padding-bottom:3px;line-height:1.25} }
+.docsplit .tbl td .bdg{white-space:nowrap!important}
+.only-compact{display:none}
+@container app (max-width:1880px){ .docsplit .tbl .hc{display:none} .docsplit .only-compact{display:block} }
+@container app (max-width:1740px){ #sis-pnl .tbl .hc{display:none} #sis-pnl .tbl th,#sis-pnl .tbl td{padding-left:8px;padding-right:8px} }
+@container app (max-width:1420px){ #sis-pnl .tbl .hc2{display:none} .tbl th,.tbl td,#sis-pnl .tbl th,#sis-pnl .tbl td{padding-left:7px;padding-right:7px} .tbl td[style*="min-width:2"]{min-width:180px!important} }
+@container app (max-width:1340px){ #sis-pnl .tbl .hc3{display:none} }
+.dh-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+
+/* ---------- Tablas sobrias: estados como texto, acciones sin recuadro, contadores sin píldora ---------- */
+.tbl td .bdg{background:none!important;border:0!important;border-radius:0;padding:0;height:auto;min-height:0;color:var(--text-2);font-weight:500;font-size:12.5px;line-height:1.3}
+.tbl td .bdg::before{display:none}
+.tbl td .bdg.bad{color:var(--bad)}
+.tbl th.acts,.tbl td.acts{box-shadow:none}
+.tbl td.acts .btn{background:transparent;border-color:transparent;box-shadow:none;color:var(--brand-700)}
+.tbl td.acts .btn.icon{color:var(--text-2)}
+.tbl td.acts .btn:hover{background:var(--surface-3)}
+/* Botones con texto que SÍ se ven como botón dentro de la tabla («Abrir expediente», «Crear», «Vincular») */
+.tbl td.acts .btn.vis{background:#fff;border-color:var(--line-2);color:var(--brand-700);font-weight:600}
+.tbl td.acts .btn.vis:hover{background:var(--brand-50);border-color:var(--brand-200)}
+.tbl td.acts .btn.vis.pri{background:var(--brand-700);border-color:var(--brand-700);color:#fff}
+.tbl td.acts .btn.vis.pri:hover{background:#15428B;border-color:#15428B}
+/* Buscadores de números (mono): el texto de ayuda en la letra normal */
+.inp.mono::placeholder{font-family:Tahoma,Arial,Verdana,Helvetica,sans-serif;letter-spacing:0;font-size:13px}
+.tab .n,.tab.on .n,.tab .n.red{background:none;padding:0;border-radius:0;color:inherit;font-size:12px;font-weight:550;opacity:.7}
+.bdg.dashed{border:0;background:none;padding:0;color:var(--muted);font-weight:500}
+@container app (max-width:1500px){ .dh .tab{padding:0 8px;gap:5px} .docsplit .tbl .ellipsis{max-width:200px!important} }
+@container app (max-width:1420px){ .dh .tab{padding:0 6px;font-size:12.5px} .kpi{padding:12px 11px} .kpi .k{font-size:11.5px;gap:5px} .docsplit .tbl .ellipsis{max-width:175px!important} }
+@container app (max-width:1500px){ .kpis.kpis-lg{grid-template-columns:repeat(3,minmax(0,1fr))} }
+body:not(.sim):has(#ovroot .ov) .proto,body:not(.sim):has(.docsplit) .proto{left:276px;transform:none}
+body:not(.sim):has(#ovroot .ov) .proto .lbl small,body:not(.sim):has(#ovroot .ov) .proto .tx,body:not(.sim):has(.docsplit) .proto .lbl small,body:not(.sim):has(.docsplit) .proto .tx{display:none}
+.dh-top .btn.sm{height:30px}
+.dh-top{gap:8px}
+.dh-top .btn.sm{padding:0 10px;gap:6px}
+/* Correcciones Asesoría Jurídica */
+.quickd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}
+.quickd .xs.b{display:inline-flex;align-items:center;gap:4px;margin-right:2px}
+.causa-hl{margin:-6px 0 12px;font-size:13px}
+.causa-hl .k{color:var(--muted);font-weight:500}
+.causa-hl .v{font-weight:700;color:var(--text)}
+dd.causa-dd{font-size:15px;font-weight:750;color:var(--brand-700)}
+.li.pv-on{background:var(--brand-50)}
+.rep-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rep-sum>div{padding:10px 12px;border-radius:3px;background:var(--surface-2)}
+.rep-sum .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.rep-sum .v{font-size:17px;font-weight:750;margin-top:2px}
+@media (max-width:640px){ .rep-sum{grid-template-columns:1fr} }
+/* Contadores del menú lateral: solo el número en blanco, sin fondo, borde ni negrilla */
+.sb-item .cnt,.sb-item .cnt.red,.sb-item .cnt.amb{background:none!important;border:0!important;box-shadow:none!important;color:#fff!important;font-weight:400!important;font-size:12px;padding:0;min-width:0;height:auto}
+/* Inicio de sesión: colores EEASA */
+.login-r .btn:not(.pri):not(.ghost){background:var(--brand-50);border-color:var(--brand-100);color:var(--brand-900)}
+.login-r .btn:not(.pri):not(.ghost):hover{background:var(--brand-100)}
+.login-tips{background:var(--brand-50);border-color:var(--brand-100)}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container app (max-width:1100px){ .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Todas las tablas: líneas de columnas además de las de filas */
+.tbl th,.tbl td{border-right:1px solid var(--line)}
+.tbl th:last-child,.tbl td:last-child{border-right:0}
+.tbl th{border-bottom:1px solid var(--line)}
+.sis-ficha{font-size:13px}
+.sf-sec{padding:8px 0;border-bottom:1px solid var(--line)}
+.sf-sec:last-of-type{border-bottom:0}
+.sf-row{display:flex;gap:8px;padding:2px 0}
+.sf-k{color:var(--muted);font-weight:600;min-width:118px;flex-shrink:0}
+.sf-v{min-width:0;overflow-wrap:anywhere}
+.sf-list{margin:0;padding-left:18px}
+.sf-list li{padding:2px 0}
+.sf-adj li{cursor:pointer;color:var(--brand-700)}
+.sf-adj li.pv-on{font-weight:650}
+/* Crear o vincular expediente: el trámite sissol (encontrado o elegido) en una sola fila, sin tabla */
+.wz-sisrow{display:flex;align-items:center;gap:18px;padding:10px 14px}
+.wz-sisrow.pick{cursor:pointer}
+.wz-sisrow.pick:hover{background:var(--brand-50)}
+.wz-sisrow.pick:focus-visible{outline:2px solid var(--brand-500);outline-offset:-2px}
+.wz-si{min-width:0;flex:none}
+.wz-si .k{font-size:11px;color:var(--muted);font-weight:600;margin-bottom:2px;white-space:nowrap}
+.wz-si .v{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wz-si.ofi{flex:0 1 auto;min-width:64px;max-width:150px}
+.wz-si.grow{flex:1 1 0;min-width:150px}
+.wz-si.sol{flex:0 1 200px;min-width:110px}
+.wz-sa{display:flex;gap:2px;margin-left:auto;flex:none}
+@container app (max-width:900px){ .wz-sisrow{flex-wrap:wrap} .wz-si.grow{flex-basis:100%} }
+/* Pasos 2 a 5: proceso jurídico y clasificación elegidos en el paso 1 (texto completo, hasta 2 líneas) */
+.wz-clas{align-items:flex-start}
+.wz-clas>.icn{width:30px;height:30px;flex:none;margin-top:2px}
+.wz-clas .wz-si .v{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.35}
+.wz-clas .wz-si.grow{min-width:150px}
+.wz-clas .wz-si.proc{flex:0 1 190px;min-width:130px}
+/* Paso 6 · revisión */
+.wz-rev .pnl-b{padding:14px 16px}
+.wz-rev .sec-title{margin-bottom:8px}
+.wz-rev .falta{color:var(--bad);font-weight:600}
+/* Paso 6: partes, plazos y documentos en recuadros (como el trámite elegido en el paso 1), uno debajo de otro */
+.wz-rows{display:flex;flex-direction:column;gap:8px}
+.wz-rows>.wz-sisrow{margin:0;display:grid;gap:14px;align-items:center}
+.wz-rows>.wz-sisrow>.wz-si{min-width:0}
+.wz-sisrow>.icn{width:28px;height:28px;flex:none}
+.wz-rows.r-partes>.wz-sisrow{grid-template-columns:120px minmax(0,1fr) 115px 180px}
+.wz-rows.r-plazos>.wz-sisrow{grid-template-columns:130px minmax(0,1fr) 170px 150px}
+.wz-rows.r-docs>.wz-sisrow{grid-template-columns:28px minmax(0,1fr) 150px 120px 60px auto}
+.wz-rev .wz-sisrow{gap:14px}
+@container app (max-width:900px){ .wz-rows>.wz-sisrow{display:flex;flex-wrap:wrap} }
+/* Paso 6 · «Editar» abre los campos de ese paso en una ventana encima de la revisión */
+.wz-mdl .mdl-b{padding:18px 20px}
+/* Expediente abierto: «Atrás» al final de la pantalla */
+.dt-foot{display:flex;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+/* Expedientes jurídicos: color según el origen (trámite sissol / documento externo) */
+:root{--o-sis:#20315F;--o-sis-bg:#E3F2FD;--o-ext:#FF9C00;--o-ext-bg:#FFF4E0}
+.tbl tr.o-sis td:first-child{box-shadow:inset 3px 0 0 var(--o-sis)}
+.tbl tr.o-ext td:first-child{box-shadow:inset 3px 0 0 var(--o-ext)}
+.o-num{display:block;font-weight:650}
+.mono .na{font-family:Tahoma,Arial,Verdana,Helvetica,sans-serif;letter-spacing:0}
+.o-num.sis{color:var(--o-sis)}
+.o-num.ext{color:var(--o-ext)}
+.ex-org{flex:1 1 100%;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg .odot{width:9px;height:9px;border-radius:2px;flex:none}
+.seg button.on.o-sis{color:var(--o-sis);box-shadow:inset 0 -2px 0 var(--o-sis),0 1px 2px rgba(0,0,0,.1)}
+.seg button.on.o-ext{color:var(--o-ext);box-shadow:inset 0 -2px 0 var(--o-ext),0 1px 2px rgba(0,0,0,.1)}
+@container app (max-width:640px){ .tbl.cards tr.o-sis{box-shadow:inset 3px 0 0 var(--o-sis)} .tbl.cards tr.o-ext{box-shadow:inset 3px 0 0 var(--o-ext)} .tbl.cards tr td:first-child{box-shadow:none} }
+/* Selector de expediente con búsqueda (Programar actividad) */
+.combo{position:relative}
+.combo .inp{padding-right:32px}
+.combo .chev{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;display:flex}
+.combo .chev svg.i{width:15px;height:15px}
+.combo-l{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:var(--sh-2);max-height:248px;overflow:auto;padding:4px}
+.combo-o{display:block;width:100%;border:0;background:none;text-align:left;padding:7px 10px;border-radius:3px;cursor:pointer;font-size:13px;color:var(--text)}
+.combo-o:hover,.combo-o.hl{background:var(--surface-3)}
+.combo-o.on{background:var(--brand-50)}
+.combo-o .sub2{margin-top:1px}
+.recd{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}
+/* Reportes: gráficos de barras que ocupan el alto de la tarjeta; formatos de exportación */
+.rp-fill{display:flex;flex-direction:column}
+.rp-fill>.pnl-b{flex:1;display:flex;flex-direction:column;gap:0;padding-bottom:12px}
+.rp-fill .hbar{flex:1;margin-bottom:0;min-height:34px}
+.rp-fill .hbar .tr{height:22px}
+.rp-fill .rp-nota{margin-top:6px}
+.rp-fmts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.rp-fmt h4 svg.i{width:16px;height:16px}
+.rp-fmt ul{margin:8px 0 0;padding-left:16px;font-size:12px;color:var(--text-2);line-height:1.45}
+.rp-fmt ul li{margin-bottom:3px}
+/* Panel principal: sissol y correo con la misma estructura y los mismos anchos de columna */
+.tbl.dash-tbl{table-layout:fixed}
+/* Selector de lista con «Otro (escribir)» */
+.so{min-width:0}.so .so-in{margin-top:6px}
+@container app (max-width:1100px){ .ls-grid{grid-template-columns:minmax(0,1fr)!important} }
+.dash-tbl col.c-rem{width:240px} .dash-tbl col.c-rec{width:136px} .dash-tbl col.c-acc{width:84px}
+.dash-q{padding:12px 16px 4px}
+.tbl tbody tr.pick{cursor:pointer}
+.tbl tbody tr.pick:hover td{background:var(--brand-50)}
+.tbl tbody tr.pick:focus-visible{outline:2px solid var(--brand-500);outline-offset:-2px}
+.tbl tbody tr.hl td{animation:rowhl 3s ease-out}
+@keyframes rowhl{0%,45%{background:var(--brand-100)}100%{background:transparent}}
+.dash-tbl td{vertical-align:middle}
+@container app (max-width:1420px){ .dash-tbl col.c-rem{width:190px} }
+@container app (max-width:640px){ .dash-tbl col.c-rem{width:140px}
+  .mdl-f{flex-direction:column-reverse;align-items:stretch} .mdl-f>.sp{display:none} .mdl-f>.btn{width:100%;justify-content:center} .mdl-f>span:not(.sp){text-align:center} }
+.only-msg,.only-err{font-size:11.5px;color:#E50000;margin-top:3px;font-weight:500}
+.inp.bad{border-color:#E50000;box-shadow:0 0 0 3px rgba(229,0,0,.12)}
+/* Encabezado del expediente sin datos repetidos: 4 tarjetas */
+.dh-meta.m4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dh-meta.m4>div{border-right:1px solid var(--line);border-bottom:0}
+.dh-meta.m4>div:last-child{border-right:0}
+@container app (max-width:1180px){ .dh-meta.m4{grid-template-columns:repeat(2,minmax(0,1fr))} .dh-meta.m4>div:nth-child(2n){border-right:0} .dh-meta.m4>div:nth-child(-n+2){border-bottom:1px solid var(--line)} }

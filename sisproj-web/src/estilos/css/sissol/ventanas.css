@@ -1,0 +1,97 @@
+/* SISPROJ · css/sissol/ventanas.css · Tema SISSOL: pantallas como ventanas, botones grises, paginador y escritorio */
+
+/* =====================================================================
+   SISPROJ (2026-11-30 · v4): pantallas como ventanas de la SISSOL (barra de título fina con –/□/×, sin banda de encabezado),
+   botones y paginador de la SISSOL, escritorio de íconos en Inicio, accesos rápidos con íconos arriba.
+   ===================================================================== */
+/* Ventana: barra de título fina (sin subtítulo) y el contenido dentro del marco */
+body.sis .page:has(>.ph){padding:0 6px 8px;margin:10px 12px 34px;max-width:none;background:#DFE8F6;border:1px solid #20315F;border-radius:3px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.sis .page>.ph{background:#20315F;border:0;border-radius:2px 2px 0 0;min-height:30px;padding:3px 90px 3px 34px;margin:0 -6px 8px;box-shadow:none;gap:8px;align-items:center}
+body.sis .page>.ph::before{left:7px;top:5px;width:20px;height:20px;border:0;border-radius:2px}
+body.sis .page>.ph h1{font-size:13px;color:#fff;font-weight:700}
+body.sis .page>.ph .eyebrow,body.sis .page>.ph .sub{display:none}
+body.sis .page>.ph .acts{gap:5px}
+body.sis .page>.ph .acts .btn{height:22px;padding:0 8px;font-size:12px}
+body.sis .page>.ph>.win-ctl{top:5px;right:6px}
+body.sis .page>.ph .win-ctl button{border-color:rgba(255,255,255,.55);background:transparent;color:#fff}
+body.sis .page>.ph .win-ctl button:hover{background:rgba(255,255,255,.18);border-color:#fff}
+body.sis .page>.ph .win-ctl button.cl:hover{background:#E50000;border-color:#E50000}
+body.wmax .page:has(>.ph){margin:0;border-radius:0;min-height:100%}
+#content.wmin .page:has(>.ph){padding-bottom:0}
+#content.wmin .page>.ph{margin-bottom:0}
+@container app (max-width:640px){ body.sis .page:has(>.ph){margin:6px} body.sis .page>.ph{padding-left:10px} }
+/* Botones de la SISSOL (gris con degradado; más claro al pasar el ratón) */
+body.sis .btn{background:linear-gradient(#F9F9F9,#F3F3F3 55%,#E3E3E3);border:1px solid #BBBBBB;color:#333;border-radius:3px;font-weight:400}
+body.sis .btn:hover{background:linear-gradient(#FFFFFF,#F2F2F2);border-color:#797979;color:#000}
+body.sis .btn:active{background:linear-gradient(#ABABAB,#D8D8D8);border-color:#5C5C5C}
+body.sis .btn svg.i{color:#20315F}
+body.sis .btn.pri,body.sis .btn.dan,body.sis .btn.dan.solid{background:linear-gradient(#F9F9F9,#F3F3F3 55%,#E3E3E3);border-color:#BBBBBB;color:#333;font-weight:400} /* 2026-12-03: todos los botones iguales (antes azul en negrilla) */
+body.sis .btn.pri:hover,body.sis .btn.dan:hover,body.sis .btn.dan.solid:hover{background:linear-gradient(#FFFFFF,#F2F2F2);border-color:#797979;color:#000}
+body.sis .btn.ghost{background:transparent;border-color:transparent;color:#444}
+body.sis .btn.ghost:hover{background:#E0ECFF;border-color:#99BBE8}
+body.sis .btn.vis{color:#20315F}
+body.sis .mdl-h .btn.ghost,body.sis .drw-h .btn.ghost,body.sis .mdl-h .btn.ghost svg.i,body.sis .drw-h .btn.ghost svg.i{color:#fff}
+body.sis .pdfbar .btn svg.i{color:#DDDDDD}
+/* Paginador de la SISSOL */
+body.sis .pager.xpager{background:linear-gradient(#FFFFFF,#DFE8F6);border-top:1px solid #99BBE8;padding:3px 8px;gap:2px;font-size:12px;color:#333}
+body.sis .pager.xpager>.pg{display:none!important}
+body.sis .pager.xpager>span:not(.pg){order:5;margin-left:auto;color:#333}
+.xpg{display:flex;align-items:center;gap:3px;order:1}
+.xpg .xb{width:22px;height:22px;border:1px solid transparent;border-radius:2px;background:transparent center no-repeat;cursor:pointer;padding:0}
+.xpg .xb:hover:not(:disabled){background-color:#E0ECFF;border-color:#99BBE8}
+.xpg .xb:disabled{cursor:default}
+.xpg .xb.f{background-image:url(../../img/sissol/pagina-primera.gif)} .xpg .xb.f:disabled{background-image:url(../../img/sissol/pagina-primera-inactiva.gif)}
+.xpg .xb.p{background-image:url(../../img/sissol/pagina-anterior.gif)} .xpg .xb.p:disabled{background-image:url(../../img/sissol/pagina-anterior-inactiva.gif)}
+.xpg .xb.n{background-image:url(../../img/sissol/pagina-siguiente.gif)} .xpg .xb.n:disabled{background-image:url(../../img/sissol/pagina-siguiente-inactiva.gif)}
+.xpg .xb.l{background-image:url(../../img/sissol/pagina-ultima.gif)} .xpg .xb.l:disabled{background-image:url(../../img/sissol/pagina-ultima-inactiva.gif)}
+.xpg .xb.r{background-image:url(../../img/sissol/actualizar.gif)}
+.xpg .xs{width:1px;height:16px;background:#99BBE8;margin:0 4px;display:inline-block}
+.xpg .xin{width:34px;height:20px;border:1px solid #B5B8C8;padding:0 3px;font:12px Tahoma,Arial,sans-serif;text-align:center;border-radius:0}
+/* Accesos rápidos con íconos (segunda fila, como la SISSOL) */
+body.sis .qa-ic{display:flex;gap:2px;padding-right:8px;margin-right:2px;border-right:1px solid #99BBE8}
+body.sis .qa-ic a{width:26px;height:24px;display:grid;place-items:center;border:1px solid #BBBBBB;border-radius:3px;background:linear-gradient(#F9F9F9,#F3F3F3 55%,#E3E3E3);color:#20315F}
+body.sis .qa-ic a:hover{background:linear-gradient(#FFFFFF,#F2F2F2);border-color:#797979}
+body.sis .qa-ic svg.i{width:15px;height:15px}
+body.sis .mb-hi{font-weight:400;color:#646464}
+body.sis .hd-user .nm{white-space:nowrap}
+/* Inicio: escritorio de íconos sobre la foto (como el escritorio de la SISSOL) */
+.desk{position:relative;height:100%;overflow:hidden}
+.dk-grid{position:absolute;left:14px;top:14px;bottom:60px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,108px);grid-auto-columns:104px;gap:4px 10px;align-content:start}
+.dk-ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;border:1px solid transparent;border-radius:3px;color:#fff;text-decoration:none!important;text-align:center}
+.dk-ic:hover,.dk-ic:focus-visible{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);outline:none}
+.dk-i{position:relative;width:52px;height:52px;border-radius:4px;background:#FFFFFF;border:1px solid #99BBE8;display:grid;place-items:center;color:#20315F;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.dk-i svg.i{width:28px;height:28px;stroke-width:1.6}
+.dk-n{position:absolute;top:-7px;right:-9px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E50000;color:#fff;font:700 11px/20px Tahoma,Arial,sans-serif;border:2px solid #fff}
+.dk-l{font-size:12px;line-height:1.25;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.55);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dk-logo{position:absolute;top:14px;right:18px;width:128px;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.dk-word{position:absolute;left:16px;bottom:14px;color:#fff;font:700 20px Tahoma,Arial,sans-serif;letter-spacing:.03em;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.dk-noti{position:absolute;right:14px;bottom:70px;width:280px;background:#fff;border:1px solid #99BBE8;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.dk-noti-h{display:flex;align-items:center;justify-content:space-between;padding:3px 4px 3px 8px;background:#DFE8F6;border-bottom:1px solid #99BBE8;color:#15428B;font:700 11.5px Tahoma,Arial,sans-serif}
+.dk-noti-h button{width:18px;height:18px;border:1px solid #99BBE8;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0;color:#15428B}
+.dk-noti-h svg.i{width:11px;height:11px}
+.dk-noti-b{display:flex;gap:10px;align-items:center;padding:10px;color:#15428B;text-decoration:underline;font-size:12.5px}
+.dk-noti-i{width:30px;height:30px;border-radius:50%;background:#20315F;color:#fff;display:grid;place-items:center;font:700 17px Arial,sans-serif;flex:none;text-decoration:none}
+@container app (max-width:640px){ .dk-grid{position:static;padding:10px;grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-template-rows:none} .desk{overflow:auto} .dk-logo,.dk-noti{display:none} .dk-word{position:static;padding:10px} }
+
+/* =====================================================================
+   2026-12-02 · AVISOS Y LOGIN
+   ===================================================================== */
+/* Avisos (creado, guardado, actualizado, error…): mismo diseño que «Notificaciones» del Inicio, con X para quitarlos */
+.toast.tn{display:block;width:300px;max-width:calc(100vw - 40px);padding:0;background:#fff;color:#333;border:1px solid #99BBE8;border-radius:0;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:12.5px}
+.toast.tn .dk-noti-h svg.i{color:#15428B;margin:0}
+.toast.tn .dk-noti-b{text-decoration:none;color:#333;align-items:flex-start}
+.toast.tn .dk-noti-i svg.i{width:16px;height:16px;color:#fff;margin:0;stroke-width:3}
+.toast.tn.bad .dk-noti-i{background:#E50000}
+.toast.tn.warn .dk-noti-i{background:#FF9C00}
+.toast.tn .tc{min-width:0;padding-top:1px}
+.toast.tn .tt{color:#15428B;font-weight:700;font-size:12.5px}
+.toast.tn .ts{color:#333;font-size:12px;margin-top:2px}
+.toast.tn .tdemo{color:#888;font-size:10.5px;margin-top:3px}
+/* en el Inicio, los avisos van encima del recuadro «Notificaciones» (no lo tapan) */
+#frame:has(.dk-noti) .toasts{bottom:215px}
+
+/* Login (2026-12-02): marco delgado como las ventanas, sin barra azul; un poco más ancho; letras como antes.
+   Arriba a la derecha, el logo de la EEASA igual que en el Inicio. */
+.lg-card{width:42vw;min-width:400px;max-width:680px;padding:6px;background:#DFE8F6;border:1px solid #20315F;border-radius:3px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.lg-wb{background:#fafafa;border:1px solid #99BBE8;padding:18px 44px 18px}
+.lg-logo{z-index:1}

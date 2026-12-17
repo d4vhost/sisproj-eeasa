@@ -1,0 +1,28 @@
+# Maven / Build
+/target/
+*.war
+*.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Logs
+/logs/
+*.log
+
+# Environment / Secrets
+.env
+.env.*
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db

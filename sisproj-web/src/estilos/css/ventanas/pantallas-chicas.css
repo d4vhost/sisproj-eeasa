@@ -1,0 +1,51 @@
+/* SISPROJ · css/ventanas/pantallas-chicas.css · Ventanas que se adaptan a pantallas chicas (laptop de 13") */
+
+/* =====================================================================
+   2026-12-07 · PANTALLAS CHICAS (pila.js · wsFitLive)
+   Ninguna ventana pasa del borde de abajo del escritorio: si su contenido no cabe (.wfit), toma el alto que queda y lo que
+   no cabe se desplaza DENTRO de ella. La lista principal (.wf-e) se encoge y se desplaza por dentro con el encabezado de la
+   tabla fijo; pestañas, buscador y paginador quedan siempre a la vista. Si no hay lista que encoger, se desplaza la parte
+   de la ventana debajo de la barra de título (.wf-m). En el monitor grande las ventanas caben y nada de esto se aplica.
+   Si el usuario le cambia el tamaño desde una esquina (.wsized), manda el tamaño que él le dio.
+   ===================================================================== */
+body.sis #content>.page.wpos.wfit:not(.wsized):has(>.ph),
+body.sis #content.cen>.page.wcen.wpos.wfit:not(.wsized):has(>.ph){height:var(--gfit);min-height:0;display:flex;flex-direction:column;overflow:hidden}
+body.wmax #content>.page.wfit:not(.wsized):has(>.ph){height:var(--gfit)!important;min-height:0}
+body.sis #content>.page.wfit:not(.wsized)>*{flex:none}
+body.sis #content>.page.wfit:not(.wsized)>.wf-m{flex:1 1 auto;min-height:0;overflow:auto}
+body.sis #content>.page.wfit:not(.wsized) .wf-c{display:flex;flex-direction:column;min-height:0}
+body.sis #content>.page.wfit:not(.wsized) .wf-c>*{flex:none}
+body.sis #content>.page.wfit:not(.wsized) .wf-c>:is(.wf-c,.wf-e){flex:1 1 auto;min-height:0}
+body.sis #content>.page.wfit:not(.wsized) .wf-e.tbl-wrap{min-height:118px;overflow:auto} /* encabezado y al menos 2 filas */
+body.sis #content>.page.wfit:not(.wsized) .wf-e.ag-area{min-height:200px}
+body.sis #content>.page.wfit:not(.wsized) .wf-e.nt-area{min-height:160px}
+/* la ventana que llega al borde de abajo no deja margen debajo (así el escritorio no se corre) */
+body.sis #content>.page.wpos.wpie:has(>.ph),
+body.sis #content>.xwin.wpos.wpie,
+body.sis #content.cen>.page.wcen.wpos.wpie:has(>.ph){margin-bottom:0}
+
+/* =====================================================================
+   2026-12-07 · INTERFAZ AL 90 % EN PANTALLAS CHICAS (js/nucleo/escala.js pone html.zchica si el alto útil es menor de 820 px)
+   Letra, ventanas, márgenes y botones se ven un 10 % más chicos, en la misma proporción: el diseño es el mismo y caben más
+   filas. En el monitor grande no se aplica. Al imprimir, siempre al 100 %.
+   ===================================================================== */
+html.zchica{zoom:.9;--vh100:111.111vh} /* --vh100: el alto de la pantalla en píxeles de la página (lo usa el aviso de la campana) */
+@media print{ html.zchica{zoom:1} }
+/* Las medidas según el alto o el ancho de la pantalla (vh, vw) no se agrandan solas con la escala: al 90 %, la pantalla mide
+   111,111vh × 111,111vw en píxeles de la página. Las mismas reglas de siempre, con esa medida. */
+html.zchica .ag-area{--ag-fila:clamp(44px, calc((111.111vh - 197px - var(--tkh, 0px)) / var(--wk, 6)), 118px)}
+html.zchica .nt-area{height:min(532px, calc(111.111vh - 168px - var(--tkh, 0px)))}
+html.zchica .rp-wrap{height:min(480px, calc(111.111vh - 200px))}
+html.zchica .mdl.rp-win{width:min(1180px, calc(111.111vw - 40px))}
+html.zchica .mdl.rp-win.rp-det{width:min(1320px, calc(111.111vw - 24px))}
+html.zchica .mdl.alto .pdfv{height:min(560px, max(480px, calc(111.111vh - 250px)))}
+html.zchica .wz-mdl .pnl.wz-box{max-height:57.778vh}
+html.zchica .ov.mx .wz-mdl .pnl.wz-box{max-height:calc(111.111vh - 190px)}
+html.zchica .pv-file:not(.pv-520){height:min(77.778vh, 600px)}
+html.zchica .ov.mx .mdl.alto .pdfv,html.zchica .ov.mx .mdl.cor .pdfv,html.zchica .ov.mx .pv-file.pv-520{height:calc(111.111vh - 150px)}
+html.zchica .pnl.xp-der{min-height:min(560px, max(480px, calc(111.111vh - 216px)))}
+html.zchica .ov.mx .pnl.xp-der{min-height:calc(111.111vh - 116px)}
+@media (max-width:900px){ html.zchica .pnl.xp-der{min-height:0} }
+html.zchica .notif-drop{max-width:calc(111.111vw - 24px)}
+html.zchica .toast.tn{max-width:calc(111.111vw - 40px)}
+html.zchica .lg-card{width:46.667vw}

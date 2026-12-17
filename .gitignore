@@ -1,0 +1,5 @@
+# Ignorar todo en la raíz del workspace excepto backend y frontend
+/*
+!/.gitignore
+!/sisproj-api/
+!/sisproj-web/

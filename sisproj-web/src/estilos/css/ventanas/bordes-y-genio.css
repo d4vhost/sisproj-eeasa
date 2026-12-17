@@ -1,0 +1,19 @@
+/* SISPROJ · css/ventanas/bordes-y-genio.css · Bordes cuadrados, desplazamiento interno y efecto «genio» al minimizar */
+
+/* =====================================================================
+   2026-12-01 · Bordes cuadrados; tamaño solo desde las esquinas; desplazador dentro de la ventana (no toca la barra de título);
+   efecto genio
+   ===================================================================== */
+body.sis .page:has(>.ph),body.sis .xwin,body.sis .ws-back,body.sis .page>.ph,body.sis .xwin .dh-top,body.sis .xwin .dh,body.sis .mdl{border-radius:0!important}
+.win-rsz[data-d="nw"],.win-rsz[data-d="ne"],.win-rsz[data-d="sw"],.win-rsz[data-d="se"]{width:12px;height:12px;background:none!important}
+body.sis .wsized{overflow:hidden!important;display:flex;flex-direction:column}
+body.sis .wsized>.ph,body.sis .wsized>.dh-top{flex:none;position:static}
+body.sis .wsized>.wbody{flex:1 1 auto;min-height:0;overflow:auto}
+body.sis .xwin>.dh-top{margin:0;display:flex;align-items:center;gap:6px}
+body.sis .xwin.wsized>.wbody>.dh{padding-top:8px}
+.gn-layer{position:fixed;inset:0;z-index:90;pointer-events:none}
+.gn-clip{position:absolute;inset:0;will-change:clip-path}
+.gn-layer .gn-clip>*{will-change:transform,opacity;contain:layout paint;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.gn-back{background:#DFE8F6;border:1px solid #20315F}
+.gn-back .ws-snap{height:100%;overflow:hidden}
+.gn-back .ws-snap>.page,.gn-back .ws-snap>.xwin{margin:0!important;border:0!important;box-shadow:none!important;max-width:none!important;position:static!important;width:auto!important;height:auto!important}

@@ -1,0 +1,203 @@
+<div class="app top" [class.mob-open]="mobOpen()" id="app">
+  <aside class="sb" id="sb" aria-label="Navegación principal">
+    <div class="sb-brand"><div class="logo"><img src="img/logo-eeasa.png" alt="EEASA" /></div><div class="tt"><div class="t1">EEASA SISPROJ</div></div></div>
+    <nav class="sb-scroll">
+      @for (sec of lateral; track sec.sec) {
+        @if (!sec.soloAdmin || sesion.esAdmin()) {
+          <div class="sb-sec"><span>{{ sec.sec }}</span></div>
+          @if (sec.procesos) {
+            @for (p of cat.procesos(); track p.id) {
+              <button type="button" class="sb-item" [class.open]="procLateral() === p.id" [class.on]="procActual() === p.id && procLateral() !== p.id"
+                      [title]="p.nombre + ' · códigos ' + p.sigla + '-'" [attr.aria-expanded]="procLateral() === p.id" (click)="procLateral.set(procLateral() === p.id ? null : p.id)">
+                <svg [spIc]="p.icono || 'folder'"></svg><span class="lab">{{ p.nombre }} · {{ p.sigla }}</span><span class="num">{{ p.numero }}</span><svg spIc="chevR" class="chev"></svg>
+              </button>
+              @if (procLateral() === p.id) {
+                <div class="sb-sub">
+                  <a class="all" [class.on]="procActual() === p.id && !grpActual()" [routerLink]="'/expedientes'" [queryParams]="{ mod: p.id }">Todo el módulo</a>
+                  @for (g of p.grupos; track g.id) {
+                    @if (g.activo) {
+                      <a [class.on]="procActual() === p.id && grpActual() === '' + g.id" [routerLink]="'/expedientes'" [queryParams]="{ mod: p.id, grupo: g.id }" [title]="g.nombre">{{ g.nombre }}</a>
+                    }
+                  }
+                </div>
+              }
+            }
+          } @else {
+            @for (it of sec.items; track it.id) {
+              <a class="sb-item" [class.on]="navActual() === it.id" [routerLink]="it.url" [title]="it.texto">
+                <svg [spIc]="it.icono"></svg><span class="lab">{{ it.texto }}</span>
+                @if (cuenta(it); as c) { <span class="cnt" [class]="'cnt ' + (it.clase || '')">{{ c }}</span><i class="ic-dot"></i> }
+              </a>
+            }
+          }
+        }
+      }
+    </nav>
+    <div class="sb-foot"><i class="dot"></i><span>sissol · conectado</span></div>
+  </aside>
+  <div class="sb-scrim" (click)="mobOpen.set(false)"></div>
+  <div class="main">
+    <header class="mb">
+      <button type="button" class="hd-btn mb-burger" aria-label="Menú" (click)="mobOpen.set(!mobOpen())"><svg spIc="menu"></svg></button>
+      <a class="mb-brand" routerLink="/inicio" title="Inicio"><img src="img/logo-eeasa.png" alt="EEASA" /><span class="t1">EEASA SISPROJ</span></a>
+      <nav class="mb-menu" id="mbmenu" aria-label="Menú principal">
+        @for (t of menu; track t.id) {
+          @if (!t.soloAdmin || sesion.esAdmin()) {
+            @if (t.url) {
+              <a class="mb-top" [class.on]="t.navs!.includes(navActual())" [routerLink]="t.url" (click)="cerrarMenus()">
+                <svg [spIc]="t.icono"></svg><span>{{ t.texto }}</span>
+                @if (pendTotal()) { <span class="cnt">{{ pendTotal() }}</span> }
+              </a>
+            } @else {
+              <div class="mb-it" [class.open]="abierto() === t.id" [attr.data-mb]="t.id" (mouseover)="pasar(t.id)">
+                <button type="button" class="mb-top" [class.on]="grupoMarcado(opcionesDe(t.items), t.id)" aria-haspopup="true" [attr.aria-expanded]="abierto() === t.id" (click)="abrirMenu(t.id, $event)">
+                  <svg [spIc]="t.icono"></svg><span>{{ t.texto }}</span>
+                  @if (cuentaGrupo(opcionesDe(t.items)); as n) { <span class="cnt">{{ n }}</span> }
+                  <svg spIc="chevD" class="mb-chev"></svg>
+                </button>
+                <div class="mb-dd" role="menu">
+                  @for (x of t.items; track $index) {
+                    @if (x === '-') {
+                      <hr />
+                    } @else if (x === 'procesos') {
+                      @for (p of cat.procesos(); track p.id) {
+                        <div class="mb-li sub" [class.on]="procActual() === p.id" [class.open]="subAbierto() === p.id" tabindex="0" (click)="alternarSub(p.id, $event)" (keydown.enter)="alternarSub(p.id, $event)">
+                          <svg [spIc]="p.icono || 'folder'"></svg><span class="lab">{{ p.nombre }} · {{ p.sigla }}</span><svg spIc="chevR" class="mb-chev"></svg>
+                          <div class="mb-fly">
+                            <a class="mb-li" [class.on]="procActual() === p.id && !grpActual()" routerLink="/expedientes" [queryParams]="{ mod: p.id }" (click)="cerrarMenus()">
+                              <svg spIc="folder"></svg><span class="lab">Todo el proceso {{ p.nombre }}</span>
+                            </a>
+                            <hr />
+                            @for (g of p.grupos; track g.id) {
+                              @if (g.activo) {
+                                <a class="mb-li" [class.on]="procActual() === p.id && grpActual() === '' + g.id" routerLink="/expedientes" [queryParams]="{ mod: p.id, grupo: g.id }" (click)="cerrarMenus()">
+                                  <span class="mb-num">{{ g.codigo }}.</span><span class="lab">{{ g.nombre }}</span>
+                                </a>
+                              }
+                            }
+                          </div>
+                        </div>
+                      }
+                    } @else {
+                      <a class="mb-li" [class.on]="navActual() === x.id" [routerLink]="x.url" (click)="cerrarMenus()">
+                        <svg [spIc]="x.icono"></svg><span class="lab">{{ x.texto }}</span>
+                        @if (cuenta(x); as c) { <span class="cnt">{{ c }}</span> }
+                      </a>
+                    }
+                  }
+                </div>
+              </div>
+            }
+          }
+        }
+      </nav>
+      <span class="mb-sp"></span>
+      <div class="gsearch" id="gsw">
+        <svg spIc="search"></svg>
+        <input id="gs" type="search" placeholder="Buscar expediente, causa, trámite, remitente, persona…" autocomplete="off" aria-label="Búsqueda global"
+               [value]="q()" (input)="buscar($any($event.target).value)" (focus)="buscar(q())" (keydown.enter)="buscarAvanzada()" />
+        <kbd>/</kbd>
+        @if (rapida(); as r) {
+          <div class="gs-drop">
+            @if (r.expedientes?.length) {
+              <div class="grp">Expedientes</div>
+              @for (x of r.expedientes; track x.codigo) {
+                <a href="" (click)="$event.preventDefault(); irRapida('/expediente/' + x.codigo)">
+                  <span class="icn b"><svg [spIc]="icProceso(x.procesoId)"></svg></span>
+                  <span class="grow"><span class="mono b">{{ x.codigo }}</span><br /><span class="small muted ellipsis" style="display:block">{{ x.asunto }}</span></span>
+                </a>
+              }
+            }
+            @if (r.tramites?.length) {
+              <div class="grp">Trámites sissol</div>
+              @for (x of r.tramites; track x.emtrId) {
+                <a href="" (click)="$event.preventDefault(); irRapida('/sissol?open=' + x.emtrId)">
+                  <span class="icn"><svg spIc="inbox"></svg></span>
+                  <span class="grow"><span class="mono b">{{ x.numero }}</span><br /><span class="small muted ellipsis" style="display:block">{{ x.asunto }}</span></span>
+                </a>
+              }
+            }
+            @if (r.externos?.length) {
+              <div class="grp">Documentos externos</div>
+              @for (x of r.externos; track x.codigo) {
+                <a href="" (click)="$event.preventDefault(); irRapida('/correos?hl=' + x.codigo)">
+                  <span class="icn"><svg spIc="inbox"></svg></span>
+                  <span class="grow"><span class="mono b">{{ x.oficio }}</span> <span class="b">· {{ x.remitente }}</span><br /><span class="small muted ellipsis" style="display:block">{{ x.asunto }}</span></span>
+                </a>
+              }
+            }
+            @if (r.personas?.length) {
+              <div class="grp">Personas involucradas</div>
+              @for (x of r.personas; track $index) {
+                <a href="" (click)="$event.preventDefault(); irRapida('/expediente/' + x.expediente + '?tab=partes')">
+                  <span class="icn"><svg spIc="user"></svg></span>
+                  <span class="grow"><span class="b">{{ x.nombre }}</span><br /><span class="small muted">{{ x.rol }} · {{ x.expediente }}</span></span>
+                </a>
+              }
+            }
+            @if (!hayRapida(r)) {
+              <div class="empty" style="padding:22px">
+                <h4>Sin resultados para «{{ q().trim() }}»</h4>
+                <p>Pruebe con el código del expediente, el número de causa, el trámite de sissol o el remitente del documento externo.</p>
+              </div>
+            }
+            <div class="grp">Más opciones</div>
+            <a href="" (click)="$event.preventDefault(); buscarAvanzada()"><span class="icn"><svg spIc="filter"></svg></span><span>Abrir en búsqueda avanzada</span></a>
+          </div>
+        }
+      </div>
+      <button type="button" class="hd-user" aria-label="Menú de usuario" (click)="menuUsuario($event)">
+        <span [spAv]="sesion.perfil()?.id"></span>
+        <div class="hide-md"><div class="nm"><span class="mb-hi">Bienvenido</span> {{ sesion.usuarioMayus() }}</div></div>
+        <svg spIc="chevD"></svg>
+      </button>
+      <div style="position:relative" class="mb-nt">
+        <button type="button" class="hd-btn" aria-label="Notificaciones" title="Notificaciones" (click)="campana($event)">
+          <svg spIc="bell"></svg>
+          <span class="pip" id="npip" [style.display]="cont.pendientes().avisos ? 'grid' : 'none'">{{ cont.pendientes().avisos }}</span>
+          <span class="mb-nn" id="nnew">
+            @if (cont.pendientes().avisos) { <b>{{ cont.pendientes().avisos }}</b> Nuevos } @else { Sin nuevos }
+          </span>
+        </button>
+        @if (campanaAbierta()) {
+          <div class="notif-drop" id="nd">
+            <div class="pnl-h"><h3>Notificaciones</h3><div class="acts"><button type="button" class="btn ghost xs" (click)="marcarLeidas()">Marcar como leídas</button></div></div>
+            <div style="max-height:min(600px, calc(var(--vh100, 100vh) - 190px));overflow:auto">
+              @for (n of avisosCampana(); track n.id) {
+                <a class="li click" href="" style="text-decoration:none;color:inherit" [style.background]="n.leida ? null : '#F1F1F1'" (click)="$event.preventDefault(); abrirAviso(n)">
+                  <div class="icn" [class]="'icn ' + icAviso(n)[0]"><svg [spIc]="icAviso(n)[1]"></svg></div>
+                  <div class="grow">
+                    <div class="ttl" style="font-size:12.8px">{{ n.titulo }}</div>
+                    <div class="small muted clamp2">{{ n.detalle }}</div>
+                    <div class="xs faint mt4">{{ relAviso(n) }}</div>
+                  </div>
+                  @if (!n.leida) { <i style="width:8px;height:8px;border-radius:50%;background:var(--brand-500);margin-top:6px"></i> }
+                </a>
+              } @empty {
+                <div class="empty" style="padding:22px"><h4>Sin notificaciones</h4></div>
+              }
+            </div>
+            <div class="pnl-f"><a routerLink="/notificaciones" (click)="campanaAbierta.set(false)">Ver todas las notificaciones</a></div>
+          </div>
+        }
+      </div>
+      <button type="button" class="mb-salir" title="Cerrar sesión" aria-label="Cerrar sesión" (click)="salir()"><svg spIc="logout"></svg></button>
+    </header>
+    <main spEscritorio>
+      <div class="desk">
+        <img class="dk-logo" src="img/logo-eeasa.png" alt="EEASA" />
+        <div class="dk-word">EEASA SISPROJ</div>
+        @if (pendTotal() && !dkNotiOff()) {
+          <div class="dk-noti">
+            <div class="dk-noti-h">Notificaciones<button type="button" title="Cerrar" aria-label="Cerrar" (click)="dkNotiOff.set(true)"><svg spIc="x"></svg></button></div>
+            <a class="dk-noti-b" routerLink="/dashboard"><span class="dk-noti-i">!</span><span>Tiene <b>{{ pendTotal() }}</b> {{ pendTotal() === 1 ? 'pendiente' : 'pendientes' }} por atender.</span></a>
+          </div>
+        }
+      </div>
+    </main>
+    <footer spBarraTareas></footer>
+    @if (vs.cargando()) {
+      <div class="ld-mask on" id="ld-mask" role="status" aria-live="polite" [style.top.px]="topMascara()"><div class="ld-msg"><div>Cargando...</div></div></div>
+    }
+  </div>
+</div>

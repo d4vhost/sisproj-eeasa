@@ -1,0 +1,44 @@
+/* SISPROJ · css/sissol/barra-superior.css · Tema SISSOL: parte superior (menús en texto, Bienvenido, campana, salir) */
+
+/* =====================================================================
+   PARTE SUPERIOR COMO LA SISSOL (2026-11-30 · v5): fila 1 = barra de menús en texto (Archivo ▾ … de la SISSOL)
+   con «Bienvenido …», campana «N Nuevos» y salir a la derecha; fila 2 = accesos rápidos con íconos + barra de tareas
+   con las ventanas abiertas (botones oscuros). Sin logo, buscador, Atrás ni ruta arriba (como la SISSOL).
+   ===================================================================== */
+body.sis .mb{height:27px;padding:0 6px 0 4px;gap:1px;background:linear-gradient(#FFFFFF,#DFE8F6);border-bottom:1px solid #99BBE8}
+body.sis .mb-brand,body.sis .mb .gsearch{display:none!important}
+body.sis .mb-top{height:21px;padding:0 6px;gap:3px;font-size:12px;color:#000;border-radius:2px}
+body.sis .mb-top svg.i:not(.mb-chev){display:none}
+body.sis .mb-top svg.mb-chev{width:9px;height:9px;color:#333}
+body.sis .mb-top.on{background:none;border-color:transparent;font-weight:400;color:#000}
+body.sis .mb-top:hover,body.sis .mb-it.open>.mb-top{background:#E0ECFF;border-color:#99BBE8}
+body.sis .mb-top .cnt{font-size:11px;color:#20315F}
+body.sis .mb-dd{margin-top:2px}
+body.sis .mb .hd-user{padding:0 4px;height:22px;gap:4px}
+body.sis .mb .hd-user .av{display:none}
+body.sis .mb .hd-user .nm{font-size:12px;font-weight:700;color:#000}
+body.sis .mb .hd-user svg.i{width:12px;height:12px}
+body.sis .mb .hd-user .hide-md{display:block!important}
+body.sis .mb-nt .hd-btn{width:auto;height:22px;padding:0 6px;gap:4px;display:flex;align-items:center;border-radius:2px}
+body.sis .mb-nt .hd-btn svg.i{width:16px;height:16px;color:#20315F}
+body.sis .mb-nt .pip{display:none!important}
+body.sis .mb-nn{font-size:12px;color:#000;white-space:nowrap}
+body.sis .mb-nn b{color:#20315F}
+body.sis .mb-salir{width:24px;height:22px;display:grid;place-items:center;margin-left:4px;border:1px solid #BBBBBB;border-radius:3px;background:linear-gradient(#F9F9F9,#F3F3F3 55%,#E3E3E3);color:#20315F;cursor:pointer;padding:0}
+body.sis .mb-salir:hover{background:linear-gradient(#FFFFFF,#F2F2F2);border-color:#797979}
+body.sis .mb-salir svg.i{width:14px;height:14px}
+/* Fila 2: accesos rápidos + barra de tareas */
+body.sis .hd{height:32px;background:linear-gradient(#F4F7FB,#D7E2F1);border-bottom:1px solid #99BBE8;padding:0 6px;gap:6px}
+body.sis .hd>.hd-back,body.sis .hd>.crumbs{display:none!important}
+body.sis .qa-ic{gap:3px;padding-right:8px;margin-right:2px;border-right:1px solid #99BBE8;flex:none}
+body.sis .qa-ic a{width:28px;height:25px}
+.tkbar{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;align-items:center}
+.tk{display:flex;align-items:center;gap:6px;height:25px;max-width:180px;min-width:90px;padding:0 4px 0 8px;border-radius:3px;background:linear-gradient(#4A4A4A,#18191A);border:1px solid #000000;color:#FFFFFF;font-size:12px;cursor:pointer;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.tk:hover{background:linear-gradient(#5A5A5A,#2A2A2A)}
+.tk.on{background:linear-gradient(#646464,#333333);border-color:#99BBE8;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 1px #99BBE8}
+.tk svg.i{width:14px;height:14px;color:#FFFFFF;flex:none}
+.tk-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tk-x{width:16px;height:16px;display:grid;place-items:center;border-radius:2px;opacity:.6;flex:none}
+.tk-x svg.i{width:11px;height:11px}
+.tk-x:hover{opacity:1;background:#E50000}
+@container app (max-width:900px){ body.sis .mb .hd-user .hide-md{display:none!important} }

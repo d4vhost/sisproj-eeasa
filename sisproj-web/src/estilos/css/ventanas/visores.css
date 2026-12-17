@@ -1,0 +1,68 @@
+/* SISPROJ · css/ventanas/visores.css · Visores (ojo: documento, trámite, documento externo) como ventanas con «_ □ ×» */
+
+/* =====================================================================
+   2026-12-02 · VISORES: la ventana de «ver» es como las demás ventanas: barra azul con el nombre y «_ □ ×»,
+   marco DELGADO de 1 px (antes 4 px azules a los lados y abajo) y sin pie (se cierra con la × de arriba).
+   Minimizada queda abajo como pestaña; maximizada ocupa toda la pantalla.
+   ===================================================================== */
+body.sis .mdl.mwin{padding:0;border:1px solid #20315F;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.sis .mdl.mwin>.mdl-h{min-height:30px;padding:3px 6px 3px 10px;gap:10px;cursor:default;user-select:none}
+body.sis .mdl.mwin>.mdl-h>.grow{min-width:0}
+body.sis .mdl.mwin>.mdl-h h2{font-size:13px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.sis .mdl.mwin>.mdl-h>.win-ctl{align-self:center}
+/* visor de un documento: el documento ocupa toda la ventana, de borde a borde */
+.mdl.pv>.mdl-b{padding:0;display:flex;flex-direction:column}
+.pv-box{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.pv-box>.pdfv{border-radius:0}
+.pv-file{height:min(70vh,600px);background:var(--surface-3);display:flex;align-items:center;justify-content:center}
+.pv-file.pv-520{height:520px}
+/* maximizado */
+.ov.mx{padding:0}
+.ov.mx>.mdl{width:100%;max-width:none;height:100%;max-height:none;animation:none}
+.ov.mx>.mdl>.mdl-b{flex:1 1 auto;min-height:0}
+.ov.mx .pv-box>.pdfv,.ov.mx .mdl.pv .pv-file{flex:1 1 auto;height:auto}
+.ov.mx .mdl.alto .pdfv,.ov.mx .mdl.cor .pdfv,.ov.mx .pv-file.pv-520{height:calc(100vh - 150px)}
+/* al restaurarlo desde la barra de abajo no vuelve a «saltar» */
+.ov.rest>.mdl{animation:none}
+
+/* =====================================================================
+   2026-12-03 · VISOR DEL EXPEDIENTE (ojo en «Vincular a un expediente existente» y en los avisos), como el del trámite sissol:
+   a la izquierda los datos del expediente y la lista de sus documentos (se desplazan solos, sin mover el PDF);
+   a la derecha el documento elegido.
+   ===================================================================== */
+.xp-grid{display:grid;grid-template-columns:minmax(300px,46fr) minmax(0,54fr);gap:16px;align-items:stretch} /* 2026-12-03 (2): datos 46 % · PDF 54 % */
+.xp-izq{position:relative;min-width:0}
+.xp-ficha{position:absolute;inset:0;overflow:auto;padding-right:6px}
+.xp-ficha .sf-k{width:132px;min-width:132px}
+.xp-ficha .sf-adj{padding-left:26px}
+.pnl.xp-der{min-width:0;margin:0;min-height:min(560px,max(480px,calc(100vh - 216px)))}
+.ov.mx .pnl.xp-der{min-height:calc(100vh - 116px)}
+@media (max-width:900px){ .xp-grid{grid-template-columns:minmax(0,1fr)} .xp-ficha{position:static} .pnl.xp-der{min-height:0} }
+
+/* =====================================================================
+   2026-12-03 (2) · VISORES CON DATOS + PDF (trámite sissol, documento externo y expediente): ventana más ancha;
+   la información más ancha (46 %) para ver más sin cortes y el PDF un poco más angosto (54 %).
+   ===================================================================== */
+.mdl.vis2{width:1120px} /* 2026-12-08: más angosta (antes 1240 px) */
+.vis-izq{flex:46 1 0;min-width:300px}
+.vis-der{flex:54 1 0;min-width:380px}
+
+/* =====================================================================
+   2026-12-03 · TODA VENTANA EMERGENTE ES UNA VENTANA (dialogos.js: openModal con «win» por defecto)
+   Barra azul con el logo de EEASA a la izquierda, el nombre y «_ □ ×»; marco DELGADO de 1 px (nada de bordes gruesos a los
+   lados). Ningún modal angosto: los «sm» pasan de 440 a 560 px; «md» = 680 px (p. ej. «Agregar parte»).
+   ===================================================================== */
+body.sis .mdl{padding:0;border:1px solid #20315F;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+body.sis .mdl-h::before,body.sis .drw-h::before,body.sis .xwin .dh-top::before{content:'';flex:none;width:20px;height:20px;border-radius:2px;background:#fff var(--logo) center/contain no-repeat}
+body.sis .mdl-h{gap:8px}
+body.sis .mdl.sm{width:560px}
+.mdl.md{width:680px}
+body.sis .drw{border-left:1px solid #20315F}
+/* el aviso de «Cambios sin guardar» */
+.xw-ul{margin:6px 0 8px;padding-left:20px}
+.xw-ul li{font-weight:600;color:var(--text)}
+/* panel lateral como ventana: maximizado ocupa toda la pantalla */
+body.sis .drw-h{gap:8px}
+body.sis .drw-h>.win-ctl{align-self:center}
+.ov.mx>.drw{width:100%!important;max-width:none;animation:none}
+.ov.rest>.drw{animation:none}
